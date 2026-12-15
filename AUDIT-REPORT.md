@@ -514,4 +514,11 @@ User screenshots showed product thumbnails washed out: pale milky tiles, thin 1.
 - **New file `src/ProductArt.tsx`:** deep-saturated duotone vectors — 1.75px keylines in darkened tones, ridged caps with highlight lines, high-contrast white/cream labels with dark detail strokes, stronger tile tint (42%/24% color-mix + tone border), glyph at 0.78 of tile, bolder gloss. All 7 kinds redrawn (bottle/dropper/tube/spray/tin/jar/comb).
 - **Deleted:** old `ProductArt` + `ART` palette from `src/ui.tsx` (~5,800 chars). All six call sites (App orders+drawer, ProductsPage, InventoryPage, ShippingPage RTO, DashboardPage top products, ProductGrid) repointed to the new file; API identical (`sku/name/size/kind`).
 
-Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]`, overflow 0) · shots `../qa/qa15-products-1440.png`, `qa7-orders-pipeline-1440.png` re-taken post-fix and viewed (art legible at 34px in Orders Items column). Remaining intentional deviations (≤2): centered hero (Notion/Linear pattern, documented) and soft hero background tint (brand, detector-clean).
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]`, overflow 0) · shots `../qa/qa15-products-1440.png`, `qa7-orders-pipeline-1440.png` re-taken post-fix and viewed (art legible at 34px in Orders Items column).
+
+## Addendum round 24 — ring overlap fixed; rounds 1–24 committed + pushed (2026-12-16)
+
+- **Ring overlap (user crop):** the goal ring's center sub-label sat over the arc/pace-marker at 132px. Fixed by enlarging the ring to 142px and removing the in-ring sub-label — the same information already lives in the caption under the ring ("₹18.42L of ₹25L · 10 days left"), so nothing was lost. Re-shot: `../qa/qa10-dashboard-1440.png`.
+- **Git:** everything committed as `7a487ea` ("feat: rebuild KartSetu into alive 2026 dashboard system", 75 files incl. force-added AUDIT/FIGMA/AGENTS docs past the `*.md` gitignore) and **pushed to origin/main** (e92b113..7a487ea). Working tree clean after this note's follow-up docs commit.
+
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]`, overflow 0). Remaining intentional deviations (≤2): centered hero (Notion/Linear pattern, documented) and soft hero background tint (brand, detector-clean).
