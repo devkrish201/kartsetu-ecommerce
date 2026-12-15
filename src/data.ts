@@ -103,3 +103,25 @@ export const downloadCSV = (filename: string, rows: (string | number)[][]) => {
   const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
   downloadText(filename, csv, 'text/csv');
 };
+
+export interface ColorTheme {
+  id: string;
+  name: string;
+  lightSwatch: string;
+  darkSwatch: string;
+  accentSwatch: string;
+}
+
+export const COLOR_THEMES: ColorTheme[] = [
+  { id: 'midnight', name: 'Midnight Commerce', lightSwatch: '#0E7C66', darkSwatch: '#2DD4BF', accentSwatch: '#F5A524' },
+  { id: 'royal-indigo', name: 'Royal Indigo', lightSwatch: '#4338CA', darkSwatch: '#818CF8', accentSwatch: '#F59E0B' },
+  { id: 'terracotta', name: 'Terracotta Bazaar', lightSwatch: '#C2410C', darkSwatch: '#FB923C', accentSwatch: '#F5A524' },
+  { id: 'saffron-silk', name: 'Saffron & Silk', lightSwatch: '#BE123C', darkSwatch: '#FB7185', accentSwatch: '#F5A524' },
+  { id: 'oceanic-teal', name: 'Oceanic D2C', lightSwatch: '#0369A1', darkSwatch: '#38BDF8', accentSwatch: '#F59E0B' },
+  { id: 'forest-ayurveda', name: 'Forest Ayurveda', lightSwatch: '#15803D', darkSwatch: '#4ADE80', accentSwatch: '#EAB308' },
+  { id: 'obsidian-gold', name: 'Obsidian Gold', lightSwatch: '#1F2937', darkSwatch: '#E5E7EB', accentSwatch: '#F5A524' },
+  { id: 'cobalt-express', name: 'Cobalt Express', lightSwatch: '#1D4ED8', darkSwatch: '#60A5FA', accentSwatch: '#10B981' },
+  { id: 'plum-atelier', name: 'Plum Atelier', lightSwatch: '#6D28D9', darkSwatch: '#A78BFA', accentSwatch: '#F59E0B' },
+  { id: 'copper-ledger', name: 'Copper Ledger', lightSwatch: '#B45309', darkSwatch: '#FBBF24', accentSwatch: '#0E7C66' },
+  { id: 'nordic-mint', name: 'Nordic Mint', lightSwatch: '#0F766E', darkSwatch: '#34D399', accentSwatch: '#F97316' },
+];

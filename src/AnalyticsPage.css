@@ -1,0 +1,70 @@
+/* Analytics layout — dense grid, funnel bars fill their track (no blank space). */
+.ana-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 22px; align-items: start; margin-bottom: 24px; min-width: 0; }
+.ana-side { display: flex; flex-direction: column; }
+.af-row {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr) 104px;
+  gap: 12px;
+  align-items: center;
+  padding: 7px 8px;
+  margin: 0 -8px;
+  border-radius: 10px;
+}
+.af-row-worst { background: var(--warn-bg); }
+.af-step { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.af-step .f-chip { align-self: flex-start; }
+.af-track {
+  position: relative;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--surface2);
+  overflow: hidden;
+  min-width: 0;
+}
+.af-lost {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--ink3) 26%, transparent) 0 6px, transparent 6px 12px);
+  transition-property: width;
+  transition-duration: 800ms;
+  transition-timing-function: cubic-bezier(.2, .8, .25, 1);
+}
+.af-pass {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 9px;
+  background: linear-gradient(90deg, var(--chart-bar-a), var(--brand));
+  transition-property: width;
+  transition-duration: 800ms;
+  transition-timing-function: cubic-bezier(.2, .8, .25, 1);
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  min-width: 22px;
+}
+.af-outside {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.af-meta { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; min-width: 0; }
+
+@media (max-width: 900px) {
+  .ana-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .af-row { grid-template-columns: 92px minmax(0, 1fr) 76px; gap: 8px; }
+}

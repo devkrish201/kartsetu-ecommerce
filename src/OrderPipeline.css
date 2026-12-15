@@ -1,0 +1,47 @@
+/* Order pipeline — proportional status segments (replaces glance strip + tabs duplication). */
+.opipe-wrap { margin-bottom: 16px; }
+.opipe {
+  display: flex;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 46px;
+  background: var(--surface);
+}
+.opipe button {
+  border: 0;
+  border-right: 1px solid var(--surface);
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 10px;
+  min-width: 52px;
+  transition: filter var(--dur-press) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+.opipe button:last-child { border-right: 0; }
+.opipe button:hover { filter: brightness(.96); }
+.opipe button:active { transform: scale(.98); }
+.opipe button:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; position: relative; z-index: 1; }
+.opipe-lbl { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+.opipe-cnt { font-size: 15px; font-weight: 800; }
+.opipe-badge {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  background: var(--amber);
+  color: var(--ink-on-amber);
+  border-radius: 99px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+.opipe-cap { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 12.5px; color: var(--ink3); flex-wrap: wrap; }
+.opipe-cap .opipe-cod { color: var(--warn); font-weight: 700; }
+.opipe-cap .opipe-cod:hover { color: var(--warn); background: var(--warn-bg); }
+
+@media (max-width: 640px) {
+  .opipe-lbl, .opipe-badge, .opipe-ic { display: none; }
+  .opipe button { min-width: 44px; padding: 8px 4px; }
+}

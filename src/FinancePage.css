@@ -1,0 +1,47 @@
+/* Next-payout hero strip — replaces the generic banner. Warm tint, big counting amount, fact chips fill the row. */
+.fin-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  background: color-mix(in srgb, var(--amber) 14%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--amber) 38%, var(--line));
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  min-width: 0;
+}
+.fin-hero-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.fin-hero-ic {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--amber);
+  color: var(--ink-on-amber);
+}
+.fin-hero-lbl { font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink3); }
+.fin-hero-amt { font-size: 28px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; color: var(--ink); }
+.fin-hero-facts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.fin-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+.fin-chip b { color: var(--ink); }
+.fin-chip-ok { color: var(--success); font-weight: 700; }
+
+@media (max-width: 640px) {
+  .fin-hero { padding: 14px 16px; }
+  .fin-hero-amt { font-size: 24px; }
+}

@@ -1,6 +1,10 @@
-import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { AlertTriangle, ArrowDownRight, ArrowUpRight, BatteryFull, CheckCheck, CheckCircle2, ChevronLeft, Info, Mic, MoreVertical, Phone, Signal, Video, Wifi, X, XCircle } from 'lucide-react';
-import { statusMeta, type OrderStatus } from './data';
+import { Children, cloneElement, createContext, isValidElement, useContext, useEffect, useId, useRef, useState, type ReactElement, type ReactNode } from 'react';
+import {
+  AlertTriangle, ArrowDown, ArrowDownRight, ArrowUp, ArrowUpDown, ArrowUpRight, BatteryFull, CheckCheck, CheckCircle2,
+  ChevronLeft, ChevronRight, Clock, Info, MapPin, Mic, MoreVertical, Package, Phone, Play, RotateCcw, Signal, Truck, Video, Wifi, X, XCircle,
+} from './icons';
+import { statusMeta, type Order, type OrderStatus } from './data';
+import { EmptyScene } from './illustrations';
 
 export interface ToastInput { title: string; body?: string; kind?: 'success' | 'error' | 'warn' | 'info'; actionLabel?: string; onAction?: () => void; }
 export interface Toast extends ToastInput { id: number }
@@ -16,9 +20,9 @@ export function Toasts({ toasts, dismiss }: { toasts: Toast[]; dismiss: (id: num
           <div style={{ flex: 1, minWidth: 0 }}>
             <div className="bold small">{t.title}</div>
             {t.body && <div className="sub small">{t.body}</div>}
-            {t.actionLabel && <button className="btn btn-ghost btn-sm" style={{ color: 'var(--brand)', paddingLeft: 0 }} onClick={() => { t.onAction?.(); dismiss(t.id); }}>{t.actionLabel} →</button>}
+            {t.actionLabel && <button className="btn btn-secondary btn-sm" style={{ height: 28, padding: '0 10px', fontSize: 12, marginTop: 6 }} onClick={() => { t.onAction?.(); dismiss(t.id); }}>{t.actionLabel}</button>}
           </div>
-          <button className="icon-btn quiet" style={{ width: 32, height: 32 }} onClick={() => dismiss(t.id)} aria-label="Dismiss"><X size={16} /></button>
+          <button className="icon-btn quiet" style={{ width: 36, height: 36 }} onClick={() => dismiss(t.id)} aria-label="Dismiss notification"><X size={16} /></button>
         </div>
       ))}
     </div>
@@ -27,14 +31,15 @@ export function Toasts({ toasts, dismiss }: { toasts: Toast[]; dismiss: (id: num
 
 export function LogoMark({ size = 32 }: { size?: number }) {
   return (
-    <span className="logo-mark" style={{ width: size, height: size, background: '#101E33', border: '1px solid #2A3D5C', flex: 'none', display: 'grid', placeItems: 'center', borderRadius: 9 }} aria-hidden>
-      <svg width={size * 0.72} height={size * 0.72} viewBox="0 0 24 24" fill="none" stroke="#F59E0B" strokeWidth="2" strokeLinecap="round">
-        <path d="M3 17c3-6 6-9 9-9s6 3 9 9" /><path d="M6 17c2-3.6 4-5.4 6-5.4s4 1.8 6 5.4" /><path d="M2 20.5h20" stroke="#F59E0B" strokeDasharray="2.5 2.5" />
+    <span className="logo-mark" style={{ width: size, height: size, background: 'var(--sidebar-card)', border: '1px solid var(--sidebar-border)', flex: 'none', display: 'grid', placeItems: 'center', borderRadius: 9 }} aria-hidden>
+      <svg width={size * 0.72} height={size * 0.72} viewBox="0 0 24 24" fill="none" stroke="var(--amber)" strokeWidth="2" strokeLinecap="round">
+        <path d="M3 17c3-6 6-9 9-9s6 3 9 9" /><path d="M6 17c2-3.6 4-5.4 6-5.4s4 1.8 6 5.4" /><path d="M2 20.5h20" stroke="var(--amber)" strokeDasharray="2.5 2.5" />
       </svg>
     </span>
   );
 }
-const AVATAR_COLORS = ['#0F766E', '#9A3412', '#0369A1', '#166534', '#92400E', '#155E75'];
+
+const AVATAR_COLORS = ['#0E7C66', '#9A3412', '#0369A1', '#146C34', '#92400E', '#155E75'];
 export function avatarBg(name: string) {
   let h = 0; for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
   return AVATAR_COLORS[h % AVATAR_COLORS.length];
@@ -42,45 +47,16 @@ export function avatarBg(name: string) {
 export function Avatar({ name, size = 34, className = '' }: { name: string; size?: number; className?: string }) {
   const ini = name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
   const fs = size >= 44 ? 14 : size >= 36 ? 13 : size >= 30 ? 12 : 11;
-  return <span className={`avatar ${className}`} style={{ width: size, height: size, background: avatarBg(name), fontSize: fs }} aria-hidden>{ini}</span>;
+  return <span className={`avatar ${className}`} style={{ width: size, height: size, background: avatarBg(name), fontSize: fs, color: '#fff' }} aria-hidden>{ini}</span>;
 }
-const ART: Record<string, { tone: string; bg: string; fill: string }> = {
-  bottle: { tone: '#92400E', bg: '#FFFBEB', fill: '#F59E0B' },
-  dropper: { tone: '#BE185D', bg: '#FDF2F8', fill: '#EC4899' },
-  tube: { tone: '#15803D', bg: '#F0FDF4', fill: '#22C55E' },
-  spray: { tone: '#BE123C', bg: '#FFF1F2', fill: '#F43F5E' },
-  tin: { tone: '#92400E', bg: '#FFF7ED', fill: '#B45309' },
-  jar: { tone: '#9A3412', bg: '#FFF7ED', fill: '#EA580C' },
-  comb: { tone: '#78350F', bg: '#FFFBEB', fill: '#78350F' },
-};
-export function ProductArt({ sku, name, size = 38, kind: kindProp }: { sku: string; name: string; size?: number; kind?: string }) {
-  const uid = useId().replace(/[:]/g, '');
-  const kind = kindProp ?? (sku.includes('SR') ? 'dropper' : sku.includes('FW') ? 'tube' : sku.includes('TN') ? 'spray' : sku.includes('LB') ? 'tin' : sku.includes('CB') ? 'comb' : sku.includes('GC') ? 'jar' : 'bottle');
-  const { tone, fill } = ART[kind] ?? ART.bottle;
-  const bodyFill = `url(#pa-${uid})`;
-  return (
-    <span className="thumb" style={{ background: `color-mix(in srgb, ${fill} 15%, var(--surface))`, width: size, height: size, boxShadow: 'inset 0 1px 0 rgb(255 255 255/.35), inset 0 -3px 6px rgb(16 24 40/.10), 0 3px 8px rgb(16 24 40/.12), inset 0 0 0 1px rgb(16 24 40/.06)' }} role="img" aria-label={name}>
-      <svg width={24} height={24} viewBox="0 0 24 24" fill="none" stroke={tone} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <defs><linearGradient id={`pa-${uid}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={fill} stopOpacity=".95" /><stop offset="100%" stopColor={tone} stopOpacity=".75" /></linearGradient></defs>
-        <ellipse cx="9" cy="8" rx="4.6" ry="2.6" fill="#fff" opacity=".28" transform="rotate(-18 9 8)" stroke="none" />
-        {kind === 'bottle' && <><path d="M10 3h4v2h-4z" fill={fill} stroke="none" /><path d="M11 5v2l-2.2 3.2V20a2 2 0 0 0 2 2h2.4a2 2 0 0 0 2-2v-9.8L13 7V5" fill={bodyFill} /><path d="M8.8 14h6.4M8.8 17.5h6.4" opacity=".65" /></>}
-        {kind === 'dropper' && <><circle cx="12" cy="3.4" r="1.7" fill={fill} stroke="none" /><path d="M12 5.1V8M9.5 6h5l1.2 3H8.3L9.5 6Z" /><path d="M9 9h6v10a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V9Z" fill={bodyFill} /><path d="M12 12v5" opacity=".65" /></>}
-        {kind === 'tube' && <><path d="M8 3l1.4 1.7L10.8 3l1.4 1.7L13.6 3l1.4 1.7L16.4 4.7 16 6H8V3Z" /><path d="M10 6v2.2L8.8 19a2 2 0 0 0 2 2.4h2.4a2 2 0 0 0 2-2.4L14 8.2V6" fill={bodyFill} /><path d="M9.1 12h5.8" opacity=".65" /></>}
-        {kind === 'spray' && <><circle cx="18.6" cy="3.6" r="1" fill={fill} stroke="none" /><circle cx="20.4" cy="6" r=".8" fill={fill} stroke="none" /><path d="M10 8h4.5M11 8V5h5.5M16.5 5l1.8 1.8" /><path d="M9.5 8H15V20a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9.5 20V8Z" fill={bodyFill} /></>}
-        {kind === 'tin' && <><ellipse cx="12" cy="6.5" rx="7" ry="2.3" fill={bodyFill} /><path d="M5 6.5v9.5c0 1.3 3.1 2.4 7 2.4s7-1.1 7-2.4V6.5" /><path d="M5 11c0 1.3 3.1 2.4 7 2.4s7-1.1 7-2.4" opacity=".65" /></>}
-        {kind === 'jar' && <><path d="M7 3.5h10V7H7z" fill={fill} stroke="none" /><path d="M7.5 9h9l.7 10a2 2 0 0 1-2 2.2H8.8a2 2 0 0 1-2-2.2L7.5 9Z" fill={bodyFill} /><path d="M9.5 13.5c1.6-1.4 3.4 1.2 5 0" opacity=".65" /></>}
-        {kind === 'comb' && <><path d="M4 4h16v3.2H4z" fill={fill} stroke="none" /><path d="M6.5 7.2v10M9.8 7.2v12M13.1 7.2v12M16.4 7.2v12M19.7 7.2v9" /></>}
-      </svg>
-    </span>
-  );
-}
+
 export function WhatsAppPreview({ name = 'Kesar & Co.', time = '11:42 AM', children }: { name?: string; time?: string; children: ReactNode }) {
   return (
     <div className="phone" role="img" aria-label={`WhatsApp preview from ${name}`}>
-      <div className="wa-status"><span>9:41</span><span style={{ display: 'flex', gap: 4, alignItems: 'center' }}><Signal size={12} /><Wifi size={12} /><BatteryFull size={14} /></span></div>
+      <div className="wa-status"><span>9:41</span><span style={{ display: 'flex', gap: 4, alignItems: 'center' }}><Signal size={14} /><Wifi size={14} /><BatteryFull size={14} /></span></div>
       <div className="wa-head"><ChevronLeft size={20} /><span className="wa-av">{name.split(' ').map(w => w[0]).slice(0, 2).join('')}</span>
         <span style={{ flex: 1, minWidth: 0 }}><b>{name}</b><span>Business account</span></span>
-        <Video size={20} /><Phone size={17} /><MoreVertical size={18} /></div>
+        <Video size={18} /><Phone size={16} /><MoreVertical size={18} /></div>
       <div className="wa-body">
         <div className="wa-date">TODAY</div>
         <div className="wa-enc">Messages are end-to-end encrypted</div>
@@ -99,6 +75,11 @@ export function useEsc(onClose: () => void) {
 function useLeave(onClose: () => void) {
   const [leaving, setLeaving] = useState(false);
   const ref = useRef(false);
+  const prevFocus = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    prevFocus.current = document.activeElement as HTMLElement | null;
+    return () => { prevFocus.current?.focus?.(); };
+  }, []);
   const close = () => { if (ref.current) return; ref.current = true; setLeaving(true); setTimeout(onClose, 180); };
   useEsc(close);
   return { leaving, close };
@@ -108,12 +89,12 @@ export function Modal({ title, sub, onClose, children, footer, width = 520 }: { 
   const { leaving, close } = useLeave(onClose);
   return (
     <>
-      <div className={`scrim ${leaving ? 'leaving' : ''}`} onClick={close} />
+      <button type="button" className={`scrim ${leaving ? 'leaving' : ''}`} onClick={close} aria-label="Close dialog" />
       <div className="modal-wrap" role="dialog" aria-modal="true" aria-label={title}>
         <div className={`modal ${leaving ? 'leaving' : ''}`} style={{ maxWidth: width }}>
           <div className="modal-h">
             <div><div style={{ fontSize: 17, fontWeight: 800 }}>{title}</div>{sub && <div className="sub small" style={{ marginTop: 2 }}>{sub}</div>}</div>
-            <button className="icon-btn" onClick={close} aria-label="Close"><X size={18} /></button>
+            <button className="icon-btn" onClick={close} aria-label="Close dialog"><X size={18} /></button>
           </div>
           <div className="modal-b">{children}</div>
           {footer && <div className="modal-f">{footer}</div>}
@@ -123,12 +104,12 @@ export function Modal({ title, sub, onClose, children, footer, width = 520 }: { 
   );
 }
 
-export function Drawer({ title, sub, onClose, children, footer, wide, narrow }: { title: ReactNode; sub?: string; onClose: () => void; children: ReactNode; footer?: ReactNode; wide?: boolean; narrow?: boolean }) {
+export function Drawer({ title, ariaLabel, sub, onClose, children, footer, wide, narrow }: { title: ReactNode; ariaLabel?: string; sub?: string; onClose: () => void; children: ReactNode; footer?: ReactNode; wide?: boolean; narrow?: boolean }) {
   const { leaving, close } = useLeave(onClose);
   return (
     <>
-      <div className={`scrim ${leaving ? 'leaving' : ''}`} onClick={close} />
-      <aside className={`drawer ${wide ? 'wide' : ''} ${narrow ? 'narrow' : ''} ${leaving ? 'leaving' : ''}`} role="dialog" aria-modal="true">
+      <button type="button" className={`scrim ${leaving ? 'leaving' : ''}`} onClick={close} aria-label="Close drawer" />
+      <aside className={`drawer ${wide ? 'wide' : ''} ${narrow ? 'narrow' : ''} ${leaving ? 'leaving' : ''}`} role="dialog" aria-modal="true" aria-label={ariaLabel ?? (typeof title === 'string' ? title : 'Details drawer')}>
         <div className="drawer-h">
           <div style={{ minWidth: 0 }}>{typeof title === 'string' ? <div style={{ fontSize: 17, fontWeight: 800 }}>{title}</div> : title}{sub && <div className="sub small">{sub}</div>}</div>
           <button className="icon-btn" onClick={close} aria-label="Close drawer"><X size={18} /></button>
@@ -140,45 +121,246 @@ export function Drawer({ title, sub, onClose, children, footer, wide, narrow }: 
   );
 }
 
+const STATUS_ICONS: Record<OrderStatus, typeof Clock> = {
+  New: Clock,
+  Confirmed: CheckCircle2,
+  Shipped: Truck,
+  Delivered: CheckCheck,
+  Returned: RotateCcw,
+  Cancelled: XCircle,
+  Refunded: RotateCcw,
+};
 export function StatusPill({ status }: { status: OrderStatus }) {
   const m = statusMeta[status];
-  return <span className="pill" style={{ background: m.bg, color: m.fg }}><span className="pdot" aria-hidden />{status}</span>;
+  const Icon = STATUS_ICONS[status] ?? Clock;
+  return <span className="pill" style={{ background: m.bg, color: m.fg }}><Icon size={14} strokeWidth={2.2} aria-hidden />{status}</span>;
 }
 export function Pill({ bg, fg, children }: { bg: string; fg: string; children: ReactNode }) {
   return <span className="pill" style={{ background: bg, color: fg }}>{children}</span>;
 }
-export function Delta({ value, good }: { value: string; good?: boolean }) {
+export function Delta({ value, good, suffix }: { value: string; good?: boolean; suffix?: string }) {
   const bad = good === false;
   const clean = value.replace(/^[▲▼−]\s*/, '');
-  return <span className={`delta ${bad ? 'bad' : ''}`}>{bad ? <ArrowDownRight size={12} strokeWidth={2.5} /> : <ArrowUpRight size={12} strokeWidth={2.5} />}{clean}</span>;
-}
-export function Field({ label, hint, error, children }: { label: string; hint?: string; error?: string; children: ReactNode }) {
-  return <div className="field"><label>{label}</label>{children}{error ? <div className="err">{error}</div> : hint ? <div className="hint">{hint}</div> : null}</div>;
-}
-export function EmptyState({ title, body, action }: { title: string; body: string; action?: ReactNode }) {
   return (
-    <div className="empty">
-      <svg width="120" height="72" viewBox="0 0 120 72" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-        <rect x="14" y="22" width="52" height="36" rx="6" /><path d="M14 34h52M40 22v36" /><circle cx="88" cy="30" r="12" /><path d="m83 30 4 4 7-8" />
-      </svg>
-      <div className="bold" style={{ fontSize: 15 }}>{title}</div><p className="sub" style={{ margin: '4px 0 14px' }}>{body}</p>{action}
+    <span className={`delta ${bad ? 'bad' : ''}`}>
+      {bad ? <ArrowDownRight size={14} strokeWidth={2.4} aria-hidden /> : <ArrowUpRight size={14} strokeWidth={2.4} aria-hidden />}
+      <span className="num">{clean}</span>
+      {suffix && <span style={{ fontWeight: 600 }}>{suffix}</span>}
+    </span>
+  );
+}
+export function Field({ label, hint, error, children }: { label: string; hint?: ReactNode; error?: string; children: ReactNode }) {
+  const autoId = useId().replace(/[:]/g, '');
+  const only = Children.count(children) === 1 ? Children.only(children) : null;
+  const native = only && isValidElement(only) && typeof only.type === 'string' ? (only as ReactElement<{ id?: string }>) : null;
+  const controlId = native ? (native.props.id ?? autoId) : undefined;
+  return (
+    <div className="field">
+      {native ? <label htmlFor={controlId}>{label}</label> : <span className="field-label">{label}</span>}
+      {native ? cloneElement(native, { id: controlId }) : children}
+      {error ? <div className="err" role="alert">{error}</div> : hint ? <div className="hint">{hint}</div> : null}
     </div>
   );
 }
-export function GlanceStrip({ items }: { items: { label: string; value: string; dot?: string; onClick?: () => void }[] }) {
+export function SortIcon({ k, sortKey, sortDir }: { k: string; sortKey: string; sortDir: 'asc' | 'desc' }) {
+  return sortKey !== k ? <ArrowUpDown size={14} opacity={0.45} /> : sortDir === 'asc' ? <ArrowUp size={14} /> : <ArrowDown size={14} />;
+}
+export function LiveDot({ warn }: { warn?: boolean }) {
+  return <span className={`live-dot ${warn ? 'warn' : ''}`} aria-hidden="true" />;
+}
+export function EmptyState({ title, body, action, kind = 'orders' }: { title: string; body: string; action?: ReactNode; kind?: 'orders' | 'products' | 'customers' | 'rto' | 'search' }) {
   return (
-    <div className="strip small muted" role="group" aria-label="Summary">
-      {items.map(it => (
-        <span key={it.label} className={it.onClick ? '' : ''}>
-          {it.dot && <span className="pdot" style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 99, background: it.dot, marginRight: 7, verticalAlign: 0 }} />}
-          {it.label} {it.onClick
-            ? <button className="btn btn-ghost btn-sm num" style={{ padding: '0 2px', height: 'auto', fontWeight: 800, color: 'var(--ink)', textDecoration: 'underline', textUnderlineOffset: 3, textDecorationColor: 'var(--brand)' }} onClick={it.onClick}>{it.value}</button>
-            : <b className="num" style={{ color: 'var(--ink)' }}>{it.value}</b>}
-        </span>
-      ))}
+    <div className="empty">
+      <EmptyScene kind={kind} />
+      <div className="bold" style={{ fontSize: 15 }}>{title}</div>
+      <p className="sub" style={{ margin: '4px 0 14px' }}>{body}</p>
+      {action}
     </div>
   );
 }
 export function SkeletonRows({ rows = 5 }: { rows?: number }) {
-  return <div>{Array.from({ length: rows }).map((_, i) => <div key={i} className="skel" style={{ height: 44, marginBottom: 8 }} />)}</div>;
+  return <div style={{ padding: 16 }} aria-busy="true" aria-label="Loading rows">{Array.from({ length: rows }).map((_, i) => <div key={i} className="skel" style={{ height: 42, marginBottom: i === rows - 1 ? 0 : 8 }} />)}</div>;
+}
+
+export function Pagination({
+  page, total, pageSize, onChange,
+}: {
+  page: number; total: number; pageSize: number; onChange: (p: number) => void;
+}) {
+  const pages = Math.max(1, Math.ceil(total / pageSize));
+  if (total === 0) return null;
+  const start = (page - 1) * pageSize + 1;
+  const end = Math.min(total, page * pageSize);
+  return (
+    <nav className="pager" aria-label="Table pagination">
+      <span className="caption num">Showing <b>{start}–{end}</b> of <b>{total}</b></span>
+      <div className="pager-btns">
+        <button
+          type="button"
+          className="pager-btn"
+          disabled={page <= 1}
+          aria-label="Previous page"
+          onClick={() => onChange(page - 1)}
+        >
+          <ChevronLeft size={16} />
+        </button>
+        {Array.from({ length: pages }).map((_, i) => {
+          const n = i + 1;
+          return (
+            <button
+              key={n}
+              type="button"
+              className={`pager-btn num ${n === page ? 'active' : ''}`}
+              aria-label={`Page ${n}`}
+              aria-current={n === page ? 'page' : undefined}
+              onClick={() => onChange(n)}
+            >
+              {n}
+            </button>
+          );
+        })}
+        <button
+          type="button"
+          className="pager-btn"
+          disabled={page >= pages}
+          aria-label="Next page"
+          onClick={() => onChange(page + 1)}
+        >
+          <ChevronRight size={16} />
+        </button>
+      </div>
+    </nav>
+  );
+}
+
+/* ---------------- Live tracking canvas (Orders drawer + Shipping) ---------------- */
+const TRACK_PATH = 'M36 96 C140 44 240 118 350 66 C420 34 480 78 524 66';
+const TRACK_ICONS = [Package, Truck, MapPin, CheckCircle2];
+
+export function LiveTrack({ order, onDispatch, onDelivered, onRestock }: {
+  order: Order;
+  onDispatch?: () => void;
+  onDelivered?: () => void;
+  onRestock?: () => void;
+}) {
+  const returned = order.status === 'Returned';
+  const baseStage = order.status === 'Delivered' || returned ? 3 : order.status === 'Shipped' ? 1 : 0;
+  const [stage, setStage] = useState(baseStage);
+  const [frac, setFrac] = useState(baseStage / 3);
+  const [pathLen, setPathLen] = useState(0);
+  const [points, setPoints] = useState<{ x: number; y: number }[]>([]);
+  const [sim, setSim] = useState(false);
+  const [rider, setRider] = useState<{ x: number; y: number } | null>(null);
+  const pathRef = useRef<SVGPathElement>(null);
+  const lenRef = useRef(0);
+  const fracRef = useRef(baseStage / 3);
+  const simTimer = useRef<number | undefined>(undefined);
+
+  const statusKey = `${order.id}|${order.status}`;
+  const [syncedKey, setSyncedKey] = useState('');
+  if (statusKey !== syncedKey) { setSyncedKey(statusKey); setStage(baseStage); }
+  useEffect(() => () => window.clearTimeout(simTimer.current), []);
+
+  useEffect(() => {
+    const p = pathRef.current;
+    if (!p) return;
+    const len = p.getTotalLength();
+    lenRef.current = len;
+    setPathLen(len);
+    setPoints([0, 1 / 3, 2 / 3, 1].map(f => { const pt = p.getPointAtLength(len * f); return { x: pt.x, y: pt.y }; }));
+    const pt0 = p.getPointAtLength(len * (baseStage / 3));
+    setRider({ x: pt0.x, y: pt0.y });
+  }, [baseStage]);
+
+  useEffect(() => {
+    const target = stage / 3;
+    const from = fracRef.current;
+    if (from === target) return;
+    const dur = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 800;
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (t: number) => {
+      const k = dur === 0 ? 1 : Math.min(1, (t - t0) / dur);
+      const v = from + (target - from) * (1 - Math.pow(1 - k, 3));
+      fracRef.current = v;
+      setFrac(v);
+      const p = pathRef.current;
+      if (p && lenRef.current) { const pt = p.getPointAtLength(lenRef.current * v); setRider({ x: pt.x, y: pt.y }); }
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [stage]);
+
+  if (order.status === 'Cancelled' || order.status === 'Refunded') return null;
+
+  const marker = returned ? 'var(--violet)' : order.status === 'Delivered' ? 'var(--success)' : 'var(--brand)';
+  const eta = returned ? 'RTO received · QC pending'
+    : order.status === 'Delivered' ? 'Delivered · signed'
+    : stage === 0 ? `4 PM pickup · ${order.warehouse}`
+    : stage === 1 ? 'Arriving in 2 days · at hub'
+    : stage === 2 ? 'Arriving in 18 min'
+    : 'Delivered · signed';
+  const nodeNames = [order.warehouse, 'Hub', order.city, 'Doorstep'];
+  const simulate = () => {
+    setSim(true);
+    if (stage === 0) setStage(1);
+    simTimer.current = window.setTimeout(() => { setStage(2); setSim(false); }, stage === 0 ? 2100 : 1100);
+  };
+
+  return (
+    <section className="track" aria-label={`Live tracking for order ${order.id}`}>
+      <div className="between" style={{ gap: 8, flexWrap: 'wrap' }}>
+        <span className="row" style={{ gap: 8 }}><LiveDot warn={returned} /><b className="small">Live tracking</b></span>
+        <span className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+          <span aria-live="polite"><Pill bg={returned ? 'var(--violet-bg)' : order.status === 'Delivered' ? 'var(--success-bg)' : 'var(--brand-bg)'} fg={returned ? 'var(--violet)' : order.status === 'Delivered' ? 'var(--success)' : 'var(--brand-d)'}><Clock size={14} /> {eta}</Pill></span>
+          {order.awb && <span className="caption num">{order.carrier} · AWB {order.awb}</span>}
+        </span>
+      </div>
+
+      <svg className="track-svg" viewBox="0 0 560 140" role="img" aria-label={`Route from ${order.warehouse} to ${order.city}, currently at ${nodeNames[stage]}`}>
+        <path ref={pathRef} d={TRACK_PATH} fill="none" stroke="var(--line-strong)" strokeWidth="2.5" strokeDasharray="1 7" strokeLinecap="round" />
+        {pathLen > 0 && <path d={TRACK_PATH} fill="none" stroke={marker} strokeWidth="3.5" strokeLinecap="round" strokeDasharray={`${pathLen * frac} ${pathLen}`} />}
+        {points.map((p, i) => (
+          <g key={i}>
+            <circle cx={p.x} cy={p.y} r={i === stage ? 9 : 7.5} fill={i <= stage ? marker : 'var(--surface)'} stroke={i <= stage ? marker : 'var(--line-strong)'} strokeWidth="2.5" />
+            {i < stage && <path d={`M ${p.x - 4} ${p.y} l 3 3 l 5.5 -6.5`} fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />}
+          </g>
+        ))}
+        {rider && (
+          <g>
+            <circle className="track-pulse" cx={rider.x} cy={rider.y} r="12" fill="none" stroke={marker} strokeWidth="2" />
+            <circle cx={rider.x} cy={rider.y} r="9" fill={marker} stroke="var(--surface)" strokeWidth="2.5" />
+            <circle cx={rider.x} cy={rider.y} r="3.2" fill="#fff" />
+          </g>
+        )}
+      </svg>
+
+      <div className="track-nodes">
+        {nodeNames.map((name, i) => {
+          const Icon = TRACK_ICONS[i];
+          const word = i < stage ? 'Done' : i === stage ? (returned ? 'Returned' : order.status === 'Delivered' ? 'Signed' : 'Now') : i === stage + 1 ? 'Next' : 'Pending';
+          return (
+            <div className="track-node" key={name}>
+              <span className="alert-ic" style={{ background: i <= stage ? 'var(--brand-bg)' : 'var(--surface)', color: i <= stage ? 'var(--brand-d)' : 'var(--ink3)' }}><Icon size={15} /></span>
+              <span className="small bold" style={{ overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }}>{name}</span>
+              <span className="caption">{word}</span>
+            </div>
+          );
+        })}
+      </div>
+
+      {(returned ? !!onRestock : order.status !== 'Delivered') && (
+      <div className="row" style={{ gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
+        {returned
+          ? onRestock && <button className="btn btn-primary btn-sm" onClick={onRestock}><RotateCcw size={14} /> QC restock</button>
+          : <>
+            {stage === 0 && !order.awb && onDispatch && <button className="btn btn-primary btn-sm" onClick={onDispatch}><Truck size={14} /> Dispatch rider</button>}
+            {stage < 2 && <button className="btn btn-secondary btn-sm" disabled={sim} onClick={simulate}><Play size={14} /> {sim ? 'Simulating…' : 'Simulate transit'}</button>}
+            {stage === 2 && onDelivered && <button className="btn btn-primary btn-sm" onClick={() => { setStage(3); onDelivered(); }}><CheckCircle2 size={14} /> Mark delivered</button>}
+          </>}
+      </div>
+      )}
+    </section>
+  );
 }

@@ -1,0 +1,18 @@
+/* Automation rules — per-rule 3D art + drag-to-reorder canvas (priority = list order). */
+.rule-row { padding: 16px 20px; transition: opacity var(--dur-press) var(--ease-out); }
+.rule-row.dragging { opacity: .45; }
+.rule-grip {
+  border: 0;
+  background: none;
+  padding: 8px 4px;
+  margin: -8px 0;
+  color: var(--ink3);
+  cursor: grab;
+  display: grid;
+  place-items: center;
+  flex: none;
+  touch-action: none;
+}
+.rule-grip:active { cursor: grabbing; }
+.rule-grip:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
+.rule-art { display: inline-grid; place-items: center; flex: none; line-height: 0; }
