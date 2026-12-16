@@ -1482,10 +1482,6 @@ tr.clickable:focus-visible { outline: 2px solid var(--brand); outline-offset: -2
 .lp-card p { color: var(--lp-mut); font-size: 14px; line-height: 1.6; margin: 0; }
 .lp-mini { margin-top: 16px; background: var(--lp-surf-2); border: 1px solid transparent; border-radius: 10px; padding: 12px 14px; }
 .lp-card.navy .lp-mini { background: rgb(255 255 255 / .08); border-color: rgb(255 255 255 / .16); }
-@media (max-width: 560px) {
-  .lp-ord-row { flex-wrap: wrap; row-gap: 5px; }
-  .lp-ord-side { margin-left: 40px; }
-}
 .lp-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; position: relative; text-align: left; }
 .lp-steps::before { content: ""; position: absolute; top: 44px; left: 16%; right: 16%; border-top: 2px dashed var(--lp-line-2); z-index: 0; }
 .lp-step { background: var(--surface2); border: 1px solid var(--lp-line); border-radius: 16px; padding: 22px; position: relative; z-index: 1; }

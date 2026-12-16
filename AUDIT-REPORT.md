@@ -643,3 +643,20 @@ Before-shot (`../qa/qa35-bento-before-1440.png`) confirmed 1–2 grey text lines
 Mobile order rows wrap amount+pill under the text ≤560px (`.lp-ord-row`).
 
 Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0) · shots `../qa/qa35-bento-after-1440.png`, `qa35-bento-final-390.png` (viewed). Committed + pushed with this note.
+
+## Addendum round 36 — card sizes reverted, interior styles de-duplicated (2026-12-16)
+
+User correction on round 35: revert the card sizes (don't change card size) and don't repeat the same interior style across cards.
+
+Measured with element screenshots: original grid 1016px tall → round 35 grew it to 1261px. Rebuilt interiors compact at the original heights AND gave every card a different treatment (round 35 had repeated row-lists across Orders/GST/Payouts/Warehouse):
+- Orders: three vertical mini order-cards in a row (id/city, amount, status pill).
+- GST: invoice-pack slip (taxable/CGST+SGST/total, GSTR-1 pill).
+- WhatsApp: single chat bubble + inline sent/read/orders stats at right.
+- Payouts: proportional stacked deduction bar + net payout/UTR line (no row list).
+- Warehouse: three side-by-side tiles (Indore/Surat units + amber Lip Balm alert tile).
+- Analytics: numeral-led annotation rows (delta + cause + comparison period, single-line).
+- Support: agent identity card (avatar, name, languages, online/reply-time) — no chat bubbles, distinct from WhatsApp card.
+
+Result: grid 1059px vs original 1016px (+43px across three rows, down from +245px); screenshot `../qa/qa35-bento-v4-1440.png` viewed vs before.
+
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0). Committed + pushed with this note.
