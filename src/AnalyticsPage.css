@@ -68,3 +68,11 @@
 @media (max-width: 640px) {
   .af-row { grid-template-columns: 92px minmax(0, 1fr) 76px; gap: 8px; }
 }
+/* Channel performance alive layer */
+.an-share { display: block; height: 5px; border-radius: 99px; background: var(--surface2); margin-top: 5px; max-width: 190px; overflow: hidden; }
+.an-share span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--brand-d), var(--brand)); transform-origin: left; animation: anShare .7s var(--ease-out) both; }
+@keyframes anShare { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.an-ret-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 7px; }
+@media (prefers-reduced-motion: reduce) {
+  .an-share span { animation: none !important; }
+}

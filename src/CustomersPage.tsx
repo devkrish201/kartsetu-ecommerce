@@ -54,15 +54,19 @@ export function CustomersPage({ ctx }: { ctx: Ctx }) {
           <table className="tbl tbl-wide">
             <thead><tr><th><span className="th-lbl"><Users size={14} /> Customer</span></th><th><span className="th-lbl"><MapPin size={14} /> City</span></th><th><span className="th-lbl"><ShoppingBag size={14} /> Orders</span></th><th><span className="th-lbl"><IndianRupee size={14} /> Lifetime value</span></th><th><span className="th-lbl"><Clock size={14} /> Last order</span></th><th><span className="th-lbl"><Tag size={14} /> Segment</span></th><th><span className="th-lbl"><MessageCircle size={14} /> WhatsApp</span></th><th style={{ position: 'relative' }}><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
-              {list.map(c => (
-                <tr key={c.id} className="clickable" tabIndex={0} onClick={() => setOpenId(c.id)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenId(c.id); } }}>
+              {list.map((c, ci) => (
+                <tr key={c.id} className="clickable cust-row" style={{ animationDelay: `${ci * 40}ms` }} tabIndex={0} onClick={() => setOpenId(c.id)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenId(c.id); } }}>
                   <td><div className="row"><Avatar name={c.name} size={28} className="sm" /><div><div className="bold">{c.name}</div><div className="caption">{c.phone}</div></div></div></td>
-                  <td>{c.city}</td>
-                  <td className="num">{c.orders}</td>
-                  <td className="num bold">{inr(c.ltv)}</td>
-                  <td>{c.lastOrder}</td>
+                  <td><span className="row" style={{ gap: 6 }}><MapPin size={13} color="var(--ink3)" />{c.city}</span></td>
+                  <td className="num">{c.orders}<span className="cust-ordbar" aria-hidden="true"><span style={{ width: `${Math.round(c.orders / 9 * 100)}%`, animationDelay: `${ci * 60}ms` }} /></span></td>
+                  <td className="num bold"><CountVal value={c.ltv} format="inr" /></td>
+                  <td>{c.lastOrder === 'Today'
+                    ? <span className="row" style={{ gap: 7 }}><span className="live-dot" aria-hidden="true" />Today</span>
+                    : c.lastOrder === 'Yesterday' ? 'Yesterday' : <span className="muted">{c.lastOrder}</span>}</td>
                   <td><Pill bg={segColor[c.segment][0]} fg={segColor[c.segment][1]}>{c.segment}</Pill></td>
-                  <td>{c.whatsapp ? <span className="row small" style={{ color: 'var(--wa)', gap: 5 }}><MessageCircle size={14} /> Opted in</span> : <span className="caption">No consent</span>}</td>
+                  <td>{c.whatsapp
+                    ? <span className="cust-wa"><MessageCircle size={14} /> Opted in</span>
+                    : <span className="cust-wa off"><MessageCircle size={14} /> No consent</span>}</td>
                   <td><button className="btn btn-ghost btn-sm" onClick={e => { e.stopPropagation(); setOpenId(c.id); }}>View <ChevronRight size={14} /></button></td>
                 </tr>
               ))}

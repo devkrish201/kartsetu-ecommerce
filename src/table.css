@@ -52,3 +52,20 @@
 }
 .rate-edit input:hover { border-color: var(--line); background: var(--surface2); }
 .rate-edit input:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; background: var(--surface); }
+/* Shipping rates + Customers alive layer */
+.ship-zone-tile { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / .45); }
+.ship-cod-diff { display: block; margin-top: 2px; }
+.ship-rate-row td { transition: background-color var(--dur-hover) var(--ease-out); }
+@media (hover: hover) {
+  .ship-rate-row:hover td { background: var(--surface2); }
+}
+.cust-row { animation: custRowIn .45s var(--ease-out) both; }
+@keyframes custRowIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.cust-ordbar { display: block; height: 4px; border-radius: 99px; background: var(--surface2); margin-top: 5px; max-width: 64px; overflow: hidden; }
+.cust-ordbar span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--brand-d), var(--brand)); transform-origin: left; animation: custOrdBar .6s var(--ease-out) both; }
+@keyframes custOrdBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.cust-wa { display: inline-flex; align-items: center; gap: 6px; color: var(--wa); background-color: var(--wa-ghost-bg); border: 1px solid var(--wa-ghost-line); padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.cust-wa.off { color: var(--ink3); background-color: var(--surface2); border-color: var(--line); }
+@media (prefers-reduced-motion: reduce) {
+  .cust-row, .cust-ordbar span { animation: none !important; }
+}

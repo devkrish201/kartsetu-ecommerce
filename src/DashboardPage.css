@@ -74,14 +74,27 @@
 .dash-share { height: 5px; border-radius: 99px; background: var(--surface2); margin-top: 6px; overflow: hidden; max-width: 220px; }
 .dash-share span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--brand-d), var(--brand)); transform-origin: left; animation: dashShare .7s var(--ease-out) both; }
 @keyframes dashShare { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.dash-feed { padding-left: 0; }
-.dash-feed::before { left: 75px; }
-.dash-feed-item { display: flex; align-items: center; gap: 12px; padding: 8px 0; animation: dashFeedIn .4s var(--ease-out) both; }
-.dash-feed-item::before { left: 70px; top: 50%; margin-top: -6px; }
-.dash-feed-time { width: 58px; flex: none; text-align: right; }
-.dash-feed-ic { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; flex: none; margin-left: 6px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), inset 0 -2px 5px rgb(11 31 58 / .08); }
-.dash-feed-tx { display: flex; flex-direction: column; min-width: 0; }
-@keyframes dashFeedIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+/* Today so far — Rapido-style horizontal delivery tracker */
+.dash-track-wrap { overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: thin; }
+.dash-track { position: relative; height: 76px; min-width: 620px; margin: 0 6px; }
+.dash-track-line { position: absolute; left: 6%; right: 6%; top: 40px; height: 4px; border-radius: 99px; background-image: repeating-linear-gradient(90deg, var(--amber) 0 12px, transparent 12px 26px), linear-gradient(var(--line), var(--line)); background-size: 26px 4px, 100% 4px; animation: dashRoad 1.1s linear infinite; }
+@keyframes dashRoad { to { background-position: 26px 0, 0 0; } }
+.dash-truck { position: absolute; top: 2px; left: 4%; color: var(--brand-d); filter: drop-shadow(0 3px 4px rgb(11 31 58 / .22)); animation: dashTruck 12s ease-in-out infinite; will-change: left, transform; }
+@keyframes dashTruck {
+  0% { left: 4%; transform: translate(-50%, 0) scaleX(1); }
+  24% { left: 46%; transform: translate(-50%, -3px) scaleX(1); }
+  47% { left: 88%; transform: translate(-50%, 0) scaleX(1); }
+  50% { left: 88%; transform: translate(-50%, -3px) scaleX(-1); }
+  74% { left: 46%; transform: translate(-50%, 0) scaleX(-1); }
+  97% { left: 4%; transform: translate(-50%, -3px) scaleX(-1); }
+  100% { left: 4%; transform: translate(-50%, 0) scaleX(1); }
+}
+.dash-node { position: absolute; top: 42px; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; border: 2px solid var(--surface); box-shadow: 0 6px 14px rgb(11 31 58 / .14), inset 0 1px 0 rgb(255 255 255 / .45); z-index: 1; }
+.dash-node-last::after { content: ""; position: absolute; inset: -2px; border-radius: 16px; box-shadow: 0 0 0 0 rgb(245 165 36 / .5); animation: dashNodePulse 2s var(--ease-out) infinite; }
+@keyframes dashNodePulse { 0% { box-shadow: 0 0 0 0 rgb(245 165 36 / .5); } 70% { box-shadow: 0 0 0 9px rgb(245 165 36 / 0); } 100% { box-shadow: 0 0 0 0 rgb(245 165 36 / 0); } }
+.dash-track-cards { display: flex; gap: 10px; min-width: 620px; margin: 2px 6px 0; }
+.dash-track-card { flex: 1 1 0; min-width: 0; background: var(--surface2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.dash-track-card b { display: block; margin: 2px 0 1px; }
 @media (prefers-reduced-motion: reduce) {
-  .dash-feed-item, .dash-share span, .dash-new-dot { animation: none !important; }
+  .dash-truck, .dash-track-line, .dash-node-last::after, .dash-share span, .dash-new-dot { animation: none !important; }
 }

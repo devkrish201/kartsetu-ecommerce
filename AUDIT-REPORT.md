@@ -673,3 +673,15 @@ Deleted the three old blocks in `src/DashboardPage.tsx` and recreated (`src/Dash
 - **Today so far:** vertical timeline with time gutter, rail nodes and per-event icon tiles (Truck/Wallet/Package/MessageCircle/Check by event type), staggered enter animation, and a genuinely live append timer (new demo event every 14s, capped, newest on top with pop). Probe-verified in browser: 5 → 6 events after 16s, newest "Just now · COD confirmed on WhatsApp". All animations disabled under prefers-reduced-motion.
 
 Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. dashboard, overflow 0) · shots `../qa/qa37-dash-before-1440.png`, `qa37-dash-after-1440.png`, `qa37-today-after-1440.png`, `qa37-today-live-1440.png` (viewed). Committed + pushed with this note.
+
+## Addendum round 38 — three tables made alive + Rapido-style horizontal delivery tracker (2026-12-16)
+
+User directive: Channel performance, Rates by zone and Customers tables should all feel alive, not generic; and "Today so far" should follow a Rapido-style horizontal single-delivery-step view — vector icons for truck/pickup/delivering/receiving, real animation, live.
+
+Before-shots (`../qa/qa38-*-before-1440.png`) confirmed flat numeric grids. Rebuilt all four (handlers preserved):
+- **Channel performance (Analytics):** bespoke ChannelArt brand tiles, count-up revenue/orders/spend, animated revenue-share bars, ROAS pills (success ≥6×, warn below, "No ads" for Meesho's —), returns risk dots (green ≤5%, amber ≤9%, red above); row click/Enter → Channels page.
+- **Rates by zone (Shipping):** per-zone colored MapPin tiles, live "+₹30 vs prepaid" COD-premium captions computed from the editable values, free-ship captions, row hover tint. Edit flow preserved and probe-verified (39 → 45 + "Rate updated" toast).
+- **Customers:** orders mini-bars (share of max 9, staggered), count-up LTV, pulsing live dot on "Today" last-order, WhatsApp consent chips (green opted-in / muted no-consent), MapPin city markers, staggered row entrances; drawer/View flows untouched.
+- **Today so far (Dashboard):** vertical timeline replaced with a horizontal Rapido-style tracker — dashed amber road with moving dashes, an animated truck that drives node-to-node and flips at the ends, per-event vector icon nodes (pickup/delivery/receiving/payment types), pulsing ring on the latest node, detail cards under each node (time/label/sub), inner horizontal scroll on small screens, live-append timer from round 37 still feeding it (chronological left→right, latest 5). All motion off under prefers-reduced-motion.
+
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. all rebuilt pages, overflow 0) · shots `../qa/qa38-channel-after-1440.png`, `qa38-rates-after-1440.png`, `qa38-customers-after-1440.png`, `qa37-today-after-1440.png` (truck caught mid-route; viewed). Committed + pushed with this note.

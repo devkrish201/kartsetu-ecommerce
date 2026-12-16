@@ -97,16 +97,22 @@ export function ShippingPage({ ctx }: { ctx: Ctx }) {
           <div className="tbl-wrap">
             <table className="tbl">
               <thead><tr><th><span className="th-lbl"><MapPin size={14} /> Zone</span></th><th><span className="th-lbl"><CheckCircle2 size={14} /> Prepaid</span></th><th><span className="th-lbl"><Clock size={14} /> COD</span></th><th><span className="th-lbl"><Truck size={14} /> Free above</span></th></tr></thead>
-              <tbody>{zones.map((r, zi) => (
-                <tr key={r[0]}>
-                  <td className="bold"><span className="row" style={{ gap: 7 }}><StatArt kind="pincodes" size={24} />{r[0]}</span></td>
+              <tbody>{zones.map((r, zi) => {
+                const tile = [['var(--info-bg)', 'var(--info)'], ['var(--success-bg)', 'var(--success)'], ['var(--warn-bg)', 'var(--warn)'], ['var(--violet-bg)', 'var(--violet)'], ['var(--danger-bg)', 'var(--danger)']][zi] ?? ['var(--surface2)', 'var(--ink2)'];
+                const codDiff = (parseInt(r[2].replace(/\D/g, ''), 10) || 0) - (parseInt(r[1].replace(/\D/g, ''), 10) || 0);
+                return (
+                <tr key={r[0]} className="ship-rate-row">
+                  <td><span className="row" style={{ gap: 9 }}><span className="ship-zone-tile" aria-hidden="true" style={{ background: tile[0], color: tile[1] }}><MapPin size={15} /></span><b>{r[0]}</b></span></td>
                   {r.slice(1).map((c, i) => (
                     <td key={i} className="num">
                       <span className="rate-edit"><span aria-hidden="true">{c.startsWith('+') ? '+₹' : '₹'}</span><input aria-label={`${r[0]} ${['prepaid', 'cash on delivery', 'free shipping above'][i]} rate`} value={c.replace(/[^\d]/g, '')} placeholder="—" inputMode="numeric" onChange={e => setRate(zi, i + 1, e.target.value)} onBlur={() => ctx.toast({ title: 'Rate updated', body: `${r[0]} · ${['prepaid', 'COD', 'free above'][i]} → ${zones[zi][i + 1]}` })} /></span>
+                      {i === 1 && codDiff > 0 && <span className="caption ship-cod-diff">+₹{codDiff} vs prepaid</span>}
+                      {i === 2 && c.trim() !== '' && c.trim() !== '—' && <span className="caption ship-cod-diff">free ship</span>}
                     </td>
                   ))}
                 </tr>
-              ))}</tbody>
+                );
+              })}</tbody>
             </table>
           </div>
         </TableShell>

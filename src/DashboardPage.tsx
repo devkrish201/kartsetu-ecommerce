@@ -226,18 +226,25 @@ export function DashboardPage({ rangeCompare, heroVal, supportKpis, chart, refre
           </div>
           <span className="caption num">{liveFeed.length} events today</span>
         </div>
-        <div className="timeline dash-feed">
-          {liveFeed.map((f, i) => {
-            const meta = feedMeta(f.label);
-            const FIcon = meta.Icon;
-            return (
-              <div className={`tl-item dash-feed-item${i === 0 ? ' feed-new' : ''}`} key={f.id} style={{ animationDelay: `${i * 70}ms` }}>
-                <span className="dash-feed-time caption num">{f.time}</span>
-                <span className="dash-feed-ic" style={{ background: meta.bg, color: meta.fg }} aria-hidden="true"><FIcon size={15} /></span>
-                <span className="dash-feed-tx"><b className="small">{f.label}</b><span className="caption">{f.sub}</span></span>
+        <div className="dash-track-wrap">
+          <div className="dash-track" role="img" aria-label={`Today's delivery flow: ${[...liveFeed].slice(0, 5).reverse().map(f => f.label).join(', ')}`}>
+            <div className="dash-track-line" aria-hidden="true" />
+            <span className="dash-truck" aria-hidden="true"><Truck size={26} /></span>
+            {[...liveFeed].slice(0, 5).reverse().map((f, i, arr) => {
+              const meta = feedMeta(f.label);
+              const FIcon = meta.Icon;
+              return <span key={f.id} className={`dash-node${i === arr.length - 1 ? ' dash-node-last' : ''}`} aria-hidden="true" style={{ left: `${6 + i * (88 / Math.max(1, arr.length - 1))}%`, background: meta.bg, color: meta.fg }}><FIcon size={18} /></span>;
+            })}
+          </div>
+          <div className="dash-track-cards">
+            {[...liveFeed].slice(0, 5).reverse().map(f => (
+              <div className="dash-track-card" key={f.id}>
+                <div className="caption num">{f.time}</div>
+                <b className="small">{f.label}</b>
+                <div className="caption">{f.sub}</div>
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </section>
     </>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AlertTriangle, IndianRupee, ShoppingBag, Store, TrendingUp, Truck, Wallet, Zap } from './icons';
 import { CountVal } from './Count';
 import { StatArt } from './StatArt';
+import { ChannelArt, type ChannelId } from './ChannelArt';
 import { Delta } from './ui';
 import { DonutChart, HBar } from './charts';
 import { IsoAnalyticsBlocks } from './illustrations';
@@ -97,8 +98,22 @@ export function AnalyticsPage({ ctx }: { ctx: Ctx }) {
           <table className="tbl tbl-wide">
             <thead><tr><th><span className="th-lbl"><Store size={14} /> Channel</span></th><th><span className="th-lbl"><IndianRupee size={14} /> Revenue</span></th><th><span className="th-lbl"><ShoppingBag size={14} /> Orders</span></th><th><span className="th-lbl"><Wallet size={14} /> Ad spend</span></th><th><span className="th-lbl"><TrendingUp size={14} /> ROAS</span></th><th><span className="th-lbl"><Truck size={14} /> Returns</span></th></tr></thead>
             <tbody>
-              {[['Own store', '₹8,48,000', 860, '₹1,90,000', '4.5×', '4.1%'], ['Amazon', '₹5,16,000', 520, '₹84,000', '6.1×', '7.9%'], ['Flipkart', '₹2,96,000', 300, '₹41,000', '7.2×', '8.6%'], ['Meesho', '₹1,84,000', 184, '—', '—', '11.2%']].map(r => (
-                <tr key={String(r[0])}>{r.map((c, i) => <td key={i} className={i > 0 ? 'num' : 'bold'}>{c}</td>)}</tr>
+              {([
+                { id: 'storefront', name: 'Own store', rev: 848000, orders: 860, spend: 190000, roas: '4.5×', ret: '4.1%', retNum: 4.1 },
+                { id: 'amazon', name: 'Amazon', rev: 516000, orders: 520, spend: 84000, roas: '6.1×', ret: '7.9%', retNum: 7.9 },
+                { id: 'flipkart', name: 'Flipkart', rev: 296000, orders: 300, spend: 41000, roas: '7.2×', ret: '8.6%', retNum: 8.6 },
+                { id: 'meesho', name: 'Meesho', rev: 184000, orders: 184, spend: null, roas: '—', ret: '11.2%', retNum: 11.2 },
+              ] as { id: ChannelId; name: string; rev: number; orders: number; spend: number | null; roas: string; ret: string; retNum: number }[]).map((r, ri) => (
+                <tr key={r.id} className="clickable an-ch-row" tabIndex={0} onClick={() => ctx.navigate('channels')} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ctx.navigate('channels'); } }}>
+                  <td><span className="row" style={{ gap: 10 }}><ChannelArt id={r.id} size={34} /><b>{r.name}</b></span></td>
+                  <td className="num"><CountVal value={r.rev} format="inr" /><span className="an-share" aria-hidden="true"><span style={{ width: `${Math.round(r.rev / 848000 * 100)}%`, animationDelay: `${ri * 90}ms` }} /></span></td>
+                  <td className="num"><CountVal value={r.orders} format="num" /></td>
+                  <td className="num">{r.spend !== null ? <CountVal value={r.spend} format="inr" /> : <span className="muted">—</span>}</td>
+                  <td>{r.roas === '—'
+                    ? <span className="pill" style={{ background: 'var(--surface2)', color: 'var(--ink3)' }}>No ads</span>
+                    : <span className="pill num" style={r.retNum >= 0 && parseFloat(r.roas) >= 6 ? { background: 'var(--success-bg)', color: 'var(--success)' } : { background: 'var(--warn-bg)', color: 'var(--warn)' }}><TrendingUp size={12} /> {r.roas}</span>}</td>
+                  <td className="num"><span className="an-ret-dot" aria-hidden="true" style={{ background: r.retNum <= 5 ? 'var(--success)' : r.retNum <= 9 ? 'var(--warn)' : 'var(--danger)' }} />{r.ret}</td>
+                </tr>
               ))}
             </tbody>
           </table>
