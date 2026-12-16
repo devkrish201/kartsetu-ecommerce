@@ -1,7 +1,7 @@
 import { useState, type ComponentType } from 'react';
 import {
   ArrowRight, Check, ChevronDown, FileText, Instagram,
-  Linkedin, MessageCircle, Moon, Play, Star, Sun, Truck, Twitter, Youtube,
+  Linkedin, MessageCircle, Moon, Play, Search, Star, Sun, Truck, Twitter, Youtube,
   type IconProps,
 } from './icons';
 import { Field, LiveDot, LogoMark, Modal, type ToastInput } from './ui';
@@ -18,6 +18,7 @@ export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme 
   const [booked, setBooked] = useState(false);
   const [form, setForm] = useState({ name: '', mobile: '', brand: '', orders: '100–500 / month' });
   const [formErr, setFormErr] = useState('');
+  const [heroQ, setHeroQ] = useState('');
   const [footEmail, setFootEmail] = useState('');
   const [footErr, setFootErr] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -75,15 +76,30 @@ export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme 
       <main>
       <header className="lp-hero2">
         <div className="lp-hero2-copy">
+          <span className="lp-hero2-badge"><LiveDot /> Seller OS · Live demo</span>
           <h1 className="lp-h1">Sell on every channel.<br />Run it from <span className="em">one place.</span></h1>
           <p className="lp-sub">One calm dashboard for orders, GST, payouts and WhatsApp — for your own store, Amazon, Flipkart and Meesho.</p>
           <div className="row" style={{ flexWrap: 'wrap', alignItems: 'center' }}>
             <button className="lp-btn lp-btn-p" style={{ height: 50, padding: '0 26px', fontSize: 15.5 }} onClick={openDemo}><Play size={16} /> Open the live demo</button>
             <button className="lp-navbtn" style={{ height: 50, fontSize: 15.5, display: 'inline-flex', alignItems: 'center', gap: 6 }} onClick={() => { setDemoModal(true); setFormErr(''); }}>Book a demo <ArrowRight size={16} className="arrow-shift" /></button>
           </div>
+          <form className="lp-cmdbar" onSubmit={e => { e.preventDefault(); if (heroQ.trim()) toast({ title: 'Opening your demo', body: `Searching “${heroQ.trim()}” in sample data…` }); openDemo(); }}>
+            <Search size={18} aria-hidden="true" />
+            <input aria-label="Search the demo" placeholder="Search orders, GST pack, WhatsApp…" value={heroQ} onChange={e => setHeroQ(e.target.value)} />
+            <button type="submit" className="lp-cmdbar-go" aria-label="Open the live demo"><ArrowRight size={17} /></button>
+          </form>
+          <div className="lp-cmd-chips">
+            {([[Truck, 'Ship an order'], [FileText, 'GST pack download'], [MessageCircle, 'WhatsApp campaign']] as [ComponentType<IconProps>, string][]).map(([Icon, lab]) => (
+              <button key={lab} type="button" className="lp-cmd-chip" onClick={openDemo}><Icon size={14} /> {lab}</button>
+            ))}
+          </div>
           <p className="lp-hero2-trust"><span className="lp-hero2-dot" aria-hidden="true" /> <span style={{ flex: 1 }}><b style={{ color: '#fff' }}>4.8/5</b> from 2,400+ brands · No card required · Sample data</span></p>
         </div>
         <div className="lp-hero2-mock">
+          <button type="button" className="lp-hero2-chip" onClick={openDemo}>
+            <span className="lp-hero2-chip-ic" aria-hidden="true"><Check size={15} strokeWidth={2.5} /></span>
+            <span><b>Order #10482 · UPI Paid</b><span className="caption" style={{ display: 'block' }}>Priya · Kochi · ₹1,597</span></span>
+          </button>
           <DashboardMock />
         </div>
         <div className="lp-hero2-logos" role="group" aria-label="Integrations">

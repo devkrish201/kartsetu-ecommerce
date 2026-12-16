@@ -694,3 +694,17 @@ Continuing the alive-table pattern to the next two core tables. Before-shots (`.
 - **Products:** margin rendered as traffic-light pills (success ≥55%, warn ≥35%, danger below), channels as brand-tile rows with screen-reader label, staggered row entrances. Sort/select/edit/archive/grid-view handlers untouched.
 
 Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. orders + dashboard, overflow 0) · shots `../qa/qa39-orders-after-1440.png`, `qa39-products-after-1440.png` (viewed). Committed + pushed with this note.
+
+## Addendum round 40 — hero rebuilt from Aqverin ThemeForest reference (2026-12-16)
+
+User supplied a new ThemeForest reference for the hero: Aqverin Next.js eCommerce Template (item 65955315).
+
+Access note: preview.themeforest.net and themeforest.net are behind a Cloudflare "Verify you are human" checkbox — not clicked/solved. Studied instead from the author's live demo (`demo.themesdeveloper.com/aqverin-nextjs`, opened in the in-app browser and screenshotted) plus the item description via search/mirrors. Aqverin Home-1 hero anatomy: letterspaced pill badge, huge left headline, pill search-command bar with round submit, suggestion chips below, giant product visual bleeding bottom-right with one floating product card, light layered aurora background, blue→violet gradient accent text.
+
+Adapted to KartSetu (Midnight navy kept; no gradient text, no blue/violet gradients per house rules — solid amber accent):
+- Status pill badge with live dot above the headline ("Seller OS · Live demo").
+- Command bar under the CTAs: white pill input ("Search orders, GST pack, WhatsApp…") with round arrow submit — Enter/submit toasts the query and opens the live demo; suggestion chips (Ship an order / GST pack download / WhatsApp campaign, icon-led) each open the demo.
+- One floating product card over the dashboard corner ("Order #10482 · UPI Paid ₹1,597", click → demo), hidden ≤640px. Aqverin-style single card, not the old double-chip slop.
+- Headline/sub/CTAs/trust/metrics strip unchanged in content and handlers.
+
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0) · shots `../qa/qa34-hero-aqverin-1440.png`, `qa34-hero-aqverin-390.png`, chip close-up `qa40-chip-closeup.png` (computed opacity 1 after fade-in; viewed). Reference screenshots taken live from the Aqverin demo in the in-app browser. Committed + pushed with this note.
