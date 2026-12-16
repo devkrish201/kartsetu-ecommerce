@@ -1,11 +1,11 @@
 import { useState, type ComponentType } from 'react';
 import {
   ArrowRight, Check, ChevronDown, FileText, Instagram,
-  Linkedin, MessageCircle, Moon, Play, Search, Sparkles, Star, Sun, Truck, Twitter, Wallet, Youtube,
+  Linkedin, MessageCircle, Moon, Play, Search, Star, Sun, Truck, Twitter, Wallet, Youtube,
   type IconProps,
 } from './icons';
 import { Field, LiveDot, LogoMark, Modal, type ToastInput } from './ui';
-import { DashboardMock } from './LandingMock';
+import { ProductArt } from './ProductArt';
 import {
   IsoAnalyticsBlocks, IsoChatBubbles, IsoDeliveryBox, IsoGstSeal,
   IsoChannels, IsoProductBox, IsoShelf, IsoStarCluster, IsoWallet,
@@ -19,7 +19,6 @@ export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme 
   const [form, setForm] = useState({ name: '', mobile: '', brand: '', orders: '100–500 / month' });
   const [formErr, setFormErr] = useState('');
   const [heroQ, setHeroQ] = useState('');
-  const [assistQ, setAssistQ] = useState('');
   const [footEmail, setFootEmail] = useState('');
   const [footErr, setFootErr] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -75,11 +74,15 @@ export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme 
       </nav>
 
       <main>
-      <header className="lp-hero2">
-        <div className="lp-hero2-copy">
-          <span className="lp-hero2-badge"><LiveDot /> Seller OS · Live demo</span>
-          <h1 className="lp-h1">Sell on every channel.<br />Run it from <span className="em">one place.</span></h1>
-          <p className="lp-sub">One calm dashboard for orders, GST, payouts and WhatsApp — for your own store, Amazon, Flipkart and Meesho.</p>
+      <header className="lp-hero3">
+        <div className="lp-hero3-copy">
+          <span className="lp-hero3-badge"><LiveDot /> Seller OS · Live demo</span>
+          <h1 className="lp-h1">Sell everywhere.<br />Manage it in <span className="em">one place.</span></h1>
+          <p className="lp-sub">Orders, GST, payouts and WhatsApp for your own store, Amazon, Flipkart and Meesho — one dashboard, no midnight Excel.</p>
+          <div className="row" style={{ flexWrap: 'wrap', alignItems: 'center', marginTop: 24 }}>
+            <button className="lp-btn lp-btn-p" style={{ height: 50, padding: '0 26px', fontSize: 15.5 }} onClick={openDemo}><Play size={16} /> Open the live demo</button>
+            <button className="lp-navbtn" style={{ height: 50, fontSize: 15.5, display: 'inline-flex', alignItems: 'center', gap: 6 }} onClick={() => { setDemoModal(true); setFormErr(''); }}>Book a demo <ArrowRight size={16} className="arrow-shift" /></button>
+          </div>
           <form className="lp-cmdbar" onSubmit={e => { e.preventDefault(); if (heroQ.trim()) toast({ title: 'Opening your demo', body: `Searching “${heroQ.trim()}” in sample data…` }); openDemo(); }}>
             <Search size={18} aria-hidden="true" />
             <input aria-label="Search the demo" placeholder="Search orders, GST pack, WhatsApp…" value={heroQ} onChange={e => setHeroQ(e.target.value)} />
@@ -90,54 +93,65 @@ export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme 
               <button key={lab} type="button" className="lp-cmd-chip" onClick={openDemo}><Icon size={14} /> {lab}</button>
             ))}
           </div>
-          <div className="row" style={{ flexWrap: 'wrap', alignItems: 'center', marginTop: 22 }}>
-            <button className="lp-btn lp-btn-p" style={{ height: 50, padding: '0 26px', fontSize: 15.5 }} onClick={openDemo}><Play size={16} /> Open the live demo</button>
-            <button className="lp-navbtn" style={{ height: 50, fontSize: 15.5, display: 'inline-flex', alignItems: 'center', gap: 6 }} onClick={() => { setDemoModal(true); setFormErr(''); }}>Book a demo <ArrowRight size={16} className="arrow-shift" /></button>
+          <p className="lp-hero3-trust"><span className="lp-hero3-dot" aria-hidden="true" /> <span style={{ flex: 1 }}><b style={{ color: '#fff' }}>4.8/5</b> from 2,400+ brands · No card required · Sample data</span></p>
+          <div className="lp-hero3-quote">
+            <span style={{ color: 'var(--amber)', display: 'flex' }} role="img" aria-label="5 out of 5 stars">{[0, 1, 2, 3, 4].map(i => <Star key={i} size={13} fill="currentColor" strokeWidth={0} />)}</span>
+            <p>“Three Excels, two WhatsApp numbers, one courier portal — that was my Monday. Now the 4 PM pickup just happens.”</p>
+            <div className="lp-hero3-quote-who">
+              <span className="lp-hero3-quote-ava" aria-hidden="true">RA</span>
+              <span><b style={{ color: '#fff' }}>Rohit Agrawal</b><span className="caption" style={{ display: 'block', color: 'var(--lp-navy-mut)' }}>Indore · Personal-care D2C · 1,840 orders/mo</span></span>
+              <span className="pill lp-work-pill num" style={{ marginLeft: 'auto' }}>RTO 18% → 11%</span>
+            </div>
           </div>
-          <p className="lp-hero2-trust"><span className="lp-hero2-dot" aria-hidden="true" /> <span style={{ flex: 1 }}><b style={{ color: '#fff' }}>4.8/5</b> from 2,400+ brands · No card required · Sample data</span></p>
         </div>
-        <div className="lp-hero2-mock">
-          <span className="lp-hero2-rings" aria-hidden="true" />
-          <span className="lp-hero2-platform" aria-hidden="true" />
-          <button type="button" className="lp-hero2-chip" onClick={openDemo}>
-            <span className="lp-hero2-chip-ic" aria-hidden="true"><Check size={15} strokeWidth={2.5} /></span>
-            <span><b>Order #10482 · UPI Paid</b><span className="caption" style={{ display: 'block' }}>Priya · Kochi · ₹1,597</span></span>
+        <div className="lp-hero3-stack">
+          <div className="lp-order-card">
+            <div className="lp-order-head">
+              <span className="lp-order-tile" aria-hidden="true">PN</span>
+              <span style={{ flex: 1, minWidth: 0 }}>
+                <b style={{ display: 'block' }}>Order #10482</b>
+                <span className="caption" style={{ display: 'block' }}>Priya Nair · Kochi, KL · 21 Jan, 11:42 AM</span>
+              </span>
+              <span className="pill" style={{ background: 'var(--success-bg)', color: 'var(--success)' }}><Check size={13} strokeWidth={2.5} /> UPI Paid</span>
+            </div>
+            <div className="lp-order-items">
+              {([['KC-HO-001', 'Kesar Hair Oil 200ml', '×1', '₹649'], ['KC-SR-007', 'Vitamin C Serum 30ml', '×1', '₹899']] as [string, string, string, string][]).map(([sku, nm, q, pr]) => (
+                <span key={sku} className="lp-order-item"><ProductArt sku={sku} name={nm} size={36} /><span style={{ flex: 1, minWidth: 0 }}><b>{nm}</b><span className="caption" style={{ display: 'block' }}>{sku} · {q}</span></span><b className="num">{pr}</b></span>
+              ))}
+              <span className="lp-order-item"><span style={{ flex: 1 }}>Shipping</span><b className="num">₹49</b></span>
+              <span className="lp-order-item lp-order-total"><span style={{ flex: 1 }}><b>Total paid</b></span><b className="num" style={{ fontSize: 15 }}>₹1,597</b></span>
+            </div>
+            <div className="lp-order-foot">
+              <button type="button" className="btn btn-primary btn-sm" onClick={openDemo}><Truck size={14} /> Ship order</button>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={openDemo}><FileText size={14} /> Invoice</button>
+              <span className="caption">4 PM pickup · Pune WH</span>
+            </div>
+          </div>
+          <div className="lp-hero3-stack-grid">
+            <button type="button" className="lp-work-card" onClick={openDemo}>
+              <span className="lp-work-head"><span className="lp-work-ic" aria-hidden="true" style={{ background: 'var(--success)', color: '#fff' }}><FileText size={15} /></span><b>GST pack · Jan</b><span className="pill lp-work-pill num">214 invoices</span></span>
+              <span className="lp-work-rows num">
+                <span><span>Taxable</span><b>₹12,84,500</b></span>
+                <span><span>CGST + SGST 18%</span><b>₹2,31,210</b></span>
+                <span className="lp-work-total"><span>Pack total</span><b>₹15,17,710</b></span>
+              </span>
+            </button>
+            <button type="button" className="lp-work-card" onClick={openDemo}>
+              <span className="lp-work-head"><span className="lp-work-ic" aria-hidden="true" style={{ background: 'var(--amber)', color: 'var(--ink-on-amber)' }}><Wallet size={15} /></span><b>Payout · Fri</b><span className="pill lp-work-pill num">UTR HDFC…91F</span></span>
+              <span className="lp-work-amt num">₹4,72,470</span>
+              <span className="lp-work-bar" aria-hidden="true"><span style={{ flexGrow: 91.1, background: 'var(--lp-brand)' }} /><span style={{ flexGrow: 2.4, background: 'var(--amber)' }} /><span style={{ flexGrow: 3.9, background: 'var(--terra)' }} /><span style={{ flexGrow: 2.6, background: 'var(--violet)' }} /></span>
+              <span className="caption" style={{ display: 'block', color: 'var(--lp-navy-mut)' }}>Gross ₹5,18,420 · deductions −₹45,950</span>
+            </button>
+          </div>
+          <button type="button" className="lp-work-card" onClick={openDemo}>
+            <span className="lp-work-head"><span className="lp-work-ic" aria-hidden="true" style={{ background: 'var(--terra)', color: '#fff' }}><MessageCircle size={15} /></span><b>COD confirm · Jaipur order #10481</b><span className="pill lp-work-pill">WhatsApp</span></span>
+            <span className="lp-work-bubble">COD confirm kar dein? — Jaipur · ₹899<span className="caption" style={{ display: 'block', marginTop: 3, color: '#4C5E78' }}>Read <Check size={11} strokeWidth={2.5} style={{ verticalAlign: -1 }} /> · 61% read · 18 orders</span></span>
           </button>
-          <DashboardMock />
         </div>
-        <div className="lp-assist">
-          <div className="lp-assist-head">
-            <span className="lp-assist-ic" aria-hidden="true"><Sparkles size={18} /></span>
-            <span>
-              <b style={{ display: 'block', fontSize: 16, color: 'var(--lp-ink)' }}>Setu Sahayak</b>
-              <span className="caption" style={{ display: 'block' }}>Seller assistant · Demo</span>
-            </span>
-            <span className="lp-assist-dot" aria-hidden="true" />
-          </div>
-          <p style={{ margin: '14px 0 0', fontSize: 13.5, lineHeight: 1.55, color: 'var(--lp-ink-2)' }}>One place to ship orders, download GST and message buyers — try a flow:</p>
-          <div className="lp-assist-rows">
-            {([
-              [Truck, 'var(--amber)', 'var(--ink-on-amber)', 'Ship today’s orders', 'Bulk labels · 4 PM pickup'],
-              [FileText, 'var(--success)', '#fff', 'Download GST pack', 'GSTR-1 ready · January'],
-              [MessageCircle, 'var(--terra)', '#fff', 'Message buyers', 'COD confirm · WhatsApp'],
-              [Wallet, 'var(--info)', '#fff', 'Check payouts', '₹4,72,470 · lands Friday'],
-            ] as [ComponentType<IconProps>, string, string, string, string][]).map(([Icon, bg, fg, t, s]) => (
-              <button key={t} type="button" className="lp-assist-row" onClick={openDemo}>
-                <span className="lp-assist-ric" aria-hidden="true" style={{ background: bg, color: fg }}><Icon size={16} /></span>
-                <span style={{ flex: 1, minWidth: 0 }}><b style={{ display: 'block', fontSize: 13.5, color: 'var(--lp-ink)' }}>{t}</b><span className="caption" style={{ display: 'block' }}>{s}</span></span>
-                <ArrowRight size={15} className="arrow-shift" />
-              </button>
-            ))}
-          </div>
-          <form className="lp-assist-form" onSubmit={e => { e.preventDefault(); if (assistQ.trim()) toast({ title: 'Setu Sahayak (demo)', body: `“${assistQ.trim()}” — opening the demo to try it.` }); openDemo(); }}>
-            <input aria-label="Ask Setu Sahayak" placeholder="What can I help with?" value={assistQ} onChange={e => setAssistQ(e.target.value)} />
-            <button type="submit" className="lp-assist-send" aria-label="Ask and open the demo"><ArrowRight size={15} /></button>
-          </form>
-        </div>
-        <div className="lp-hero2-logos" role="group" aria-label="Integrations">
+        <div className="lp-hero3-logos" role="group" aria-label="Integrations">
           <span>Razorpay</span><span>Delhivery</span><span>Amazon</span><span>Flipkart</span><span>Meesho</span><span>WhatsApp Business</span><span>Tally</span>
         </div>
-        <div className="lp-hero2-metrics" role="group" aria-label="Demo metrics">
+        <div className="lp-hero3-metrics" role="group" aria-label="Demo metrics">
           {[['₹18.4L', 'Net revenue · Jan (demo)'], ['214', 'GST invoices ready'], ['6.8%', 'RTO rate tracked daily'], ['4.2×', 'Blended ad ROAS']].map(([n, l]) => (
             <div className="lp-metric" key={l}><div className="lp-metric-n num">{n}</div><div className="lp-metric-l">{l}</div></div>
           ))}

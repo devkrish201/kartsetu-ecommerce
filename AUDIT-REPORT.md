@@ -719,3 +719,14 @@ Rebuilt `.lp-hero2` to the full three-column composition (Midnight navy retained
 - Right: "Setu Sahayak" assistant panel (Aqverin AI Concierge adapted): sparkle tile, online dot, four guided flow rows with icon tiles (Ship orders / GST pack / Message buyers / Check payouts — each opens the demo), and a working "What can I help with?" input (submit toasts + opens demo). Panel pins light tokens internally so it stays correct in landing dark mode; command bar pinned likewise.
 
 Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0) · shots `../qa/qa34-hero-aqv5-1440.png`, `qa34-hero-aqv2-390.png` (viewed; mobile stacks copy → mock → panel). Committed + pushed with this note.
+
+## Addendum round 42 — hero recreated without dashboard mock, dense work composition (2026-12-16)
+
+User directive: remove the entire hero and recreate a best hero section — 0% AI look, more detailed, no blank space; then specifically: remove the dashboard mock style completely, don't want it.
+
+Deleted: `src/LandingMock.tsx` (file removed), all `.lp-mock*`/`.lp-urlbar`/`.lp-chip` CSS, Setu Sahayak panel + platform/rings from round 41, floating chip. Recreated as `.lp-hero3`:
+- Left copy (badge, new headline "Sell everywhere. Manage it in one place.", sub, CTAs, command bar, suggestion chips, trust) with a seller quote card pinned to the bottom (Rohit Agrawal story + RTO 18%→11% pill) — fills the former void.
+- Right: a detailed "today's desk" stack instead of a fake browser frame — full order card (#10482: customer, ProductArt item rows ₹649+₹899, shipping ₹49, total ₹1,597 reconciled, Ship/Invoice actions), GST pack slip card, payout card with deduction bar, and a WhatsApp COD-confirm bubble card. Every card is a real button into the demo.
+- Logos row + integrated metrics strip retained below.
+
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0) · shots `../qa/qa34-hero-nomock-1440.png`, `qa34-hero-nomock-390.png` (viewed — no mock, no blank columns). Committed + pushed with this note.
