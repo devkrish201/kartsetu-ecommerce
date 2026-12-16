@@ -128,13 +128,19 @@ export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme 
             <p>Confirm COD orders on WhatsApp before you pack, print AWB labels in bulk, and work the RTO queue with QC → restock — all from one list.</p>
             <span className="lp-mini" style={{ display: 'block' }}>
               {[
-                ['#10482 · Priya Nair, Kochi', 'UPI Paid', 'var(--success-bg)', 'var(--success)'],
-                ['#10481 · Ankit Sharma, Jaipur', 'COD — confirm', 'var(--warn-bg)', 'var(--warn)'],
-                ['#10477 · Arjun Patel', 'RTO · QC pending', 'var(--violet-bg)', 'var(--violet)'],
-              ].map(([l, s, bg, fg]) => (
-                <span key={l} className="between small" style={{ padding: '7px 0', borderBottom: '1px solid rgb(255 255 255/.14)' }}>
-                  <span className="bold" style={{ color: '#fff' }}>{l}</span>
-                  <span className="pill" style={{ background: bg, color: fg }}>{s}</span>
+                ['PN', 'var(--success)', '#fff', '#10482', 'Priya Nair · Kochi', '₹1,597', 'UPI Paid', 'var(--success-bg)', 'var(--success)'],
+                ['AS', 'var(--amber)', 'var(--ink-on-amber)', '#10481', 'Ankit Sharma · Jaipur', '₹2,340', 'COD — confirm', 'var(--warn-bg)', 'var(--warn)'],
+                ['AP', 'var(--terra)', '#fff', '#10477', 'Arjun Patel · Ahmedabad', '₹986', 'RTO · QC pending', 'var(--violet-bg)', 'var(--violet)'],
+              ].map(([ini, tc, tx, id, who, amt, s, bg, fg]) => (
+                <span key={id} className="between small lp-ord-row" style={{ padding: '8px 0', borderBottom: '1px solid rgb(255 255 255/.14)' }}>
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+                    <span aria-hidden="true" style={{ width: 30, height: 30, borderRadius: 9, background: tc, color: tx, display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 11, flex: 'none' }}>{ini}</span>
+                    <span><b style={{ color: '#fff' }}>{id}</b> <span style={{ color: 'var(--lp-navy-mut)' }}>· {who}</span></span>
+                  </span>
+                  <span className="lp-ord-side" style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 'none' }}>
+                    <b className="num" style={{ color: '#fff' }}>{amt}</b>
+                    <span className="pill" style={{ background: bg, color: fg }}>{s}</span>
+                  </span>
                 </span>
               ))}
             </span>
@@ -143,27 +149,61 @@ export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme 
             <div style={{ marginBottom: 12 }}><IsoGstSeal size={50} /></div>
             <h3>GST invoices in one click</h3>
             <p>HSN-wise invoices, credit notes and a GSTR-1-ready export your CA will love.</p>
-            <span className="lp-mini num" style={{ display: 'block', fontSize: 12, color: 'var(--lp-mut)' }}>INV10482 · CGST 9% + SGST 9%<br /><b style={{ color: 'var(--lp-ink)' }}>214 invoices · Jan pack ready</b></span>
+            <span className="lp-mini num" style={{ display: 'block', fontSize: 12.5 }}>
+              <span className="between" style={{ paddingBottom: 6 }}>
+                <b style={{ color: 'var(--lp-ink)' }}>INV-10482 · Jan pack · 214 invoices</b>
+                <span className="pill" style={{ background: 'var(--success-bg)', color: 'var(--success)' }}>GSTR-1 ready</span>
+              </span>
+              <span className="between" style={{ padding: '3px 0', color: 'var(--lp-mut)' }}><span>Taxable value</span><span>₹12,84,500</span></span>
+              <span className="between" style={{ padding: '3px 0', color: 'var(--lp-mut)' }}><span>CGST · 9%</span><span>₹1,15,605</span></span>
+              <span className="between" style={{ padding: '3px 0', color: 'var(--lp-mut)' }}><span>SGST · 9%</span><span>₹1,15,605</span></span>
+              <span className="between" style={{ borderTop: '1px dashed var(--lp-line-2)', marginTop: 5, paddingTop: 7, color: 'var(--lp-ink)' }}><b>Pack total</b><b>₹15,17,710</b></span>
+            </span>
           </button>
           <button className="lp-card tint-mint" onClick={openDemo}>
             <div style={{ marginBottom: 12 }}><IsoChatBubbles size={50} /></div>
             <h3>WhatsApp campaigns</h3>
             <p>Abandoned-cart and festival sends to opted-in lists, with sent → read → ordered tracking.</p>
-            <span className="lp-mini" style={{ display: 'block', fontSize: 12.5 }}>“Your cart is waiting — <b>WELCOME10</b>”<br /><span className="caption">240 sent · 61% read · 18 orders (demo)</span></span>
+            <span className="lp-mini" style={{ display: 'block' }}>
+              <span style={{ display: 'block', background: '#fff', border: '1px solid var(--lp-line)', borderRadius: '12px 12px 12px 4px', padding: '10px 12px', fontSize: 12.5, lineHeight: 1.5, color: 'var(--lp-ink-3)' }}>
+                “Your cart is waiting — <b style={{ color: 'var(--lp-brand-d)' }}>WELCOME10</b>”
+                <span className="caption" style={{ display: 'block', marginTop: 4 }}>11:02 AM · Read <Check size={11} strokeWidth={2.5} style={{ verticalAlign: -1 }} /></span>
+              </span>
+              <span className="between" style={{ marginTop: 12, textAlign: 'center' }}>
+                <span><b className="num" style={{ display: 'block', fontSize: 16, color: 'var(--lp-ink)' }}>240</b><span className="caption">sent</span></span>
+                <span><b className="num" style={{ display: 'block', fontSize: 16, color: 'var(--lp-ink)' }}>61%</b><span className="caption">read</span></span>
+                <span><b className="num" style={{ display: 'block', fontSize: 16, color: 'var(--lp-ink)' }}>18</b><span className="caption">orders</span></span>
+              </span>
+            </span>
           </button>
           <button className="lp-card tint-sky" onClick={openDemo}>
             <div style={{ marginBottom: 12 }}><IsoWallet size={50} /></div>
             <h3>Payouts that reconcile</h3>
             <p>Gross → fees → TDS → net, with copyable UTRs. Every rupee explained.</p>
-            <span className="lp-mini num" style={{ display: 'block', fontSize: 12, color: 'var(--lp-mut)' }}>Next payout <b style={{ color: 'var(--lp-ink)' }}>₹4,72,470</b><br />UTR HDFC2601…91F</span>
+            <span className="lp-mini num" style={{ display: 'block', fontSize: 12.5 }}>
+              <span className="between" style={{ padding: '3px 0', color: 'var(--lp-mut)' }}><span>Gross sales</span><span>₹5,18,420</span></span>
+              <span className="between" style={{ padding: '3px 0', color: 'var(--lp-mut)' }}><span>Shipping</span><span>−₹12,410</span></span>
+              <span className="between" style={{ padding: '3px 0', color: 'var(--lp-mut)' }}><span>Platform fees</span><span>−₹20,040</span></span>
+              <span className="between" style={{ padding: '3px 0', color: 'var(--lp-mut)' }}><span>TDS</span><span>−₹13,500</span></span>
+              <span className="between" style={{ borderTop: '1px dashed var(--lp-line-2)', marginTop: 5, paddingTop: 7, color: 'var(--lp-ink)' }}><b>Next payout · Fri</b><b style={{ fontSize: 14 }}>₹4,72,470</b></span>
+              <span className="caption" style={{ display: 'block', marginTop: 5 }}>UTR HDFC2601…91F</span>
+            </span>
           </button>
           <button className="lp-card tint-violet" onClick={openDemo}>
             <div style={{ marginBottom: 12 }}><IsoShelf size={50} /></div>
             <h3>Multi-warehouse stock</h3>
             <p>Reorder alerts before you stock out, purchases and transfers in two clicks.</p>
-            <span className="lp-mini" style={{ display: 'flex', gap: 8, fontSize: 12.5, flexWrap: 'wrap' }}>
-              <span className="pill" style={{ background: 'var(--warn-bg)', color: 'var(--warn)' }}>Lip Balm · 9 left</span>
-              <span className="pill" style={{ background: 'var(--success-bg)', color: 'var(--success)' }}>Hair Oil · 412 in stock</span>
+            <span className="lp-mini" style={{ display: 'block', fontSize: 12.5 }}>
+              {[
+                ['Indore HQ', '2,840 units', 'Healthy', 'var(--success-bg)', 'var(--success)'],
+                ['Surat warehouse', '1,120 units', 'Healthy', 'var(--success-bg)', 'var(--success)'],
+                ['Lip Balm SKU', '9 left · reorder today', 'Reorder', 'var(--warn-bg)', 'var(--warn)'],
+              ].map(([w, d, s, bg, fg]) => (
+                <span key={w} className="between small" style={{ padding: '7px 0', borderBottom: '1px solid var(--lp-line)' }}>
+                  <span><b style={{ color: 'var(--lp-ink)' }}>{w}</b> <span style={{ color: 'var(--lp-mut)' }}>· {d}</span></span>
+                  <span className="pill" style={{ background: bg, color: fg }}>{s}</span>
+                </span>
+              ))}
             </span>
           </button>
           <button className="lp-card wide navy" onClick={openDemo}>
@@ -175,13 +215,19 @@ export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme 
             <p>Annotated charts that tell you why Tuesday dipped — stockout, festival, or ad fatigue. Every number carries its definition and comparison period.</p>
             <span className="lp-mini" style={{ display: 'block' }}>
               {[
-                ['Tue 9 · −38%', 'vs prev Tue · 2 SKUs hit zero', 'Stockout', 'var(--warn-bg)', 'var(--warn)'],
-                ['Diwali week · +64%', 'vs prev week · festival demand', 'Festival', 'var(--success-bg)', 'var(--success)'],
-                ['Wed · ROAS 4.2× → 2.8×', 'vs last Wed · creative since Nov', 'Ad fatigue', 'var(--violet-bg)', 'var(--violet)'],
-              ].map(([m, d, s, bg, fg]) => (
-                <span key={s} className="between small" style={{ padding: '7px 0', borderBottom: '1px solid rgb(255 255 255/.14)' }}>
-                  <span><b className="num" style={{ color: '#fff' }}>{m}</b> <span style={{ color: 'var(--lp-navy-mut)' }}>· {d}</span></span>
-                  <span className="pill" style={{ background: bg, color: fg }}>{s}</span>
+                ['−38%', 'Tue 9', 'Stockout — 2 SKUs hit zero', 'vs previous Tuesday', 'Stockout', 'var(--warn-bg)', 'var(--warn)'],
+                ['+64%', 'Diwali week', 'Festival demand', 'vs previous week', 'Festival', 'var(--success-bg)', 'var(--success)'],
+                ['4.2×→2.8×', 'Wed', 'Ad fatigue — creative since Nov', 'ROAS vs last Wed', 'Ad fatigue', 'var(--violet-bg)', 'var(--violet)'],
+              ].map(([delta, when, why, vs, s, bg, fg]) => (
+                <span key={s} className="between small" style={{ padding: '9px 0', borderBottom: '1px solid rgb(255 255 255/.14)' }}>
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+                    <span className="num" style={{ fontSize: 19, fontWeight: 800, letterSpacing: '-.02em', color: '#fff', minWidth: 92 }}>{delta}</span>
+                    <span>
+                      <b style={{ color: '#fff' }}>{when}</b> <span style={{ color: 'var(--lp-navy-mut)' }}>· {why}</span>
+                      <span className="caption" style={{ display: 'block', color: 'var(--lp-navy-mut)' }}>{vs}</span>
+                    </span>
+                  </span>
+                  <span className="pill" style={{ background: bg, color: fg, flex: 'none' }}>{s}</span>
                 </span>
               ))}
             </span>
@@ -190,9 +236,21 @@ export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme 
             <div style={{ marginBottom: 12 }}><IsoStarCluster size={50} /></div>
             <h3>Support in Hindi + English</h3>
             <p>Real humans, 10 AM–7 PM IST. Setup help, GST questions, courier issues — in the language your team thinks in.</p>
-            <span className="lp-mini" style={{ display: 'flex', gap: 8, fontSize: 12.5, flexWrap: 'wrap' }}>
-              <span className="pill" style={{ background: 'var(--success-bg)', color: 'var(--success)' }}>WhatsApp support</span>
-              <span className="pill" style={{ background: 'var(--info-bg)', color: 'var(--info)' }}>14-min median reply</span>
+            <span className="lp-mini" style={{ display: 'block', fontSize: 12.5 }}>
+              <span style={{ display: 'block', maxWidth: '88%', background: '#fff', border: '1px solid var(--lp-line)', borderRadius: '12px 12px 12px 4px', padding: '9px 12px', lineHeight: 1.5, color: 'var(--lp-ink-3)' }}>
+                Credit note kaise banega?
+                <span className="caption" style={{ display: 'block', marginTop: 3 }}>Customer · 11:48</span>
+              </span>
+              <span style={{ display: 'block', textAlign: 'right', marginTop: 10 }}>
+                <span style={{ display: 'inline-block', textAlign: 'left', maxWidth: '88%', background: 'var(--success-bg)', borderRadius: '12px 12px 4px 12px', padding: '9px 12px', lineHeight: 1.5, color: 'var(--lp-ink-3)' }}>
+                  Orders → Invoice → Credit note. 30 second mein ho jayega.
+                  <span className="caption" style={{ display: 'block', marginTop: 3 }}>KartSetu support · 11:49</span>
+                </span>
+              </span>
+              <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
+                <span className="pill" style={{ background: 'var(--success-bg)', color: 'var(--success)' }}>WhatsApp support</span>
+                <span className="pill" style={{ background: 'var(--info-bg)', color: 'var(--info)' }}>14-min median reply</span>
+              </span>
             </span>
           </button>
         </div>

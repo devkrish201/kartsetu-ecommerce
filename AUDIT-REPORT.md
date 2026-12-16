@@ -626,3 +626,20 @@ Deleted: old `.lp-hero` JSX + CSS (tilted mock, floating order/GST chips, avatar
 - Integrations row full-width, then the four demo metrics as an integrated bottom hairline strip inside the hero (Ramp counter pattern) — same numbers/labels, 2×2 on mobile.
 
 Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0) · shots `../qa/qa34-hero-after-1440.png`, `qa34-hero-final-390.png` (viewed; mobile trust-dot wrap fixed), chipCount 0, metrics text verified in DOM. Committed + pushed with this note.
+
+## Addendum round 35 — bento card interiors rebuilt, each different (2026-12-16)
+
+User pasted all seven feature cards: card shells and iso SVGs are perfect, but everything inside looked generic AI — make each interior a different design style, add data, make it premium.
+
+Before-shot (`../qa/qa35-bento-before-1440.png`) confirmed 1–2 grey text lines per card. Rebuilt every `.lp-mini` interior (shells/icons/headings/handlers untouched; spans only inside the card buttons), each with its own treatment and reconciled demo data:
+- **Orders & COD (navy):** order rows with initials tiles, customer + city, ₹ amount, status pill (#10482 ₹1,597 UPI · #10481 ₹2,340 COD · #10477 ₹986 RTO).
+- **GST (amber):** invoice-pack slip — Jan pack 214 invoices, taxable ₹12,84,500, CGST/SGST ₹1,15,605 each, dashed total ₹15,17,710, GSTR-1 pill.
+- **WhatsApp (mint):** chat bubble mock with WELCOME10 + read tick, KPI strip 240 sent / 61% read / 18 orders.
+- **Payouts (sky):** waterfall rows Gross ₹5,18,420 − shipping/fees/TDS = ₹4,72,470 next payout + UTR.
+- **Multi-warehouse (violet):** per-warehouse rows (Indore 2,840 · Surat 1,120 units) + Lip Balm reorder alert row.
+- **Analytics dips (navy):** big delta numeral left (−38% / +64% / 4.2×→2.8×), reason + comparison-period caption, cause pill right.
+- **Support (rose):** bilingual WhatsApp exchange (customer Hinglish question, agent reply bubble) + support pills.
+
+Mobile order rows wrap amount+pill under the text ≤560px (`.lp-ord-row`).
+
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0) · shots `../qa/qa35-bento-after-1440.png`, `qa35-bento-final-390.png` (viewed). Committed + pushed with this note.
