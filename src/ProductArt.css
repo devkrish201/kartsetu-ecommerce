@@ -1,0 +1,47 @@
+/* ProductArt motion — alive micro-animation per kind; all killed under reduced-motion.
+   Idle loops are subtle and functional (droplet, bubbles, mist); hover adds play. */
+.pk-thumb { transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out); }
+.pk-thumb:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgb(255 255 255/.5), inset 0 -2px 5px rgb(11 31 58/.10), 0 6px 14px rgb(11 31 58/.16); }
+
+.pk-slosh { animation: pkSlosh 5.5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 92%; }
+@keyframes pkSlosh { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
+
+.pk-bub { animation: pkRise 3.4s ease-in infinite; transform-box: fill-box; transform-origin: center; }
+.pk-bub.d2 { animation-delay: 1.6s; }
+@keyframes pkRise {
+  0% { transform: translateY(2px); opacity: 0; }
+  25% { opacity: .7; }
+  75% { opacity: .7; }
+  100% { transform: translateY(-7px); opacity: 0; }
+}
+
+.pk-drop { animation: pkDrop 2.2s ease-in infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pkDrop {
+  0% { transform: translateY(-2px) scale(.55); opacity: 0; }
+  22% { opacity: 1; }
+  68% { transform: translateY(6.5px) scale(1); opacity: 1; }
+  100% { transform: translateY(9px) scale(.65); opacity: 0; }
+}
+
+.pk-mist { animation: pkMist 1.9s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.pk-mist.d2 { animation-delay: .45s; }
+.pk-mist.d3 { animation-delay: .9s; }
+@keyframes pkMist {
+  0% { transform: translate(0, 0) scale(.45); opacity: 0; }
+  30% { opacity: .85; }
+  100% { transform: translate(6px, -2.5px) scale(1.5); opacity: 0; }
+}
+
+.pk-swirl { animation: pkSwirl 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pkSwirl { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+
+.pk-thumb:hover .pk-lid { animation: pkLid .55s var(--ease-out); transform-box: fill-box; transform-origin: 20% 90%; }
+@keyframes pkLid { 0% { transform: rotate(0deg) translateY(0); } 45% { transform: rotate(-7deg) translateY(-2.4px); } 100% { transform: rotate(0deg) translateY(0); } }
+
+.pk-thumb:hover .pk-capspin { animation: pkCap .5s var(--ease-out); transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes pkCap { 0% { transform: rotate(0deg); } 50% { transform: rotate(14deg); } 100% { transform: rotate(0deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pk-thumb, .pk-thumb svg * { animation: none !important; transition: none !important; }
+  .pk-thumb:hover { transform: none; }
+}

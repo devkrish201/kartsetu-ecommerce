@@ -250,7 +250,7 @@ export function LiveTrack({ order, onDispatch, onDelivered, onRestock }: {
   const [pathLen, setPathLen] = useState(0);
   const [points, setPoints] = useState<{ x: number; y: number }[]>([]);
   const [sim, setSim] = useState(false);
-  const [rider, setRider] = useState<{ x: number; y: number } | null>(null);
+  const [rider, setRider] = useState<{ x: number; y: number; a: number } | null>(null);
   const pathRef = useRef<SVGPathElement>(null);
   const lenRef = useRef(0);
   const fracRef = useRef(baseStage / 3);
@@ -261,6 +261,14 @@ export function LiveTrack({ order, onDispatch, onDelivered, onRestock }: {
   if (statusKey !== syncedKey) { setSyncedKey(statusKey); setStage(baseStage); }
   useEffect(() => () => window.clearTimeout(simTimer.current), []);
 
+  const pointAt = (p: SVGPathElement, len: number, f: number) => {
+    const clamped = Math.min(1, Math.max(0, f));
+    const pt = p.getPointAtLength(len * clamped);
+    const f2 = clamped >= 0.99 ? clamped - 0.02 : clamped + 0.02;
+    const pt2 = p.getPointAtLength(len * Math.min(1, Math.max(0, f2)));
+    return { x: pt.x, y: pt.y, a: (Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180) / Math.PI };
+  };
+
   useEffect(() => {
     const p = pathRef.current;
     if (!p) return;
@@ -268,8 +276,7 @@ export function LiveTrack({ order, onDispatch, onDelivered, onRestock }: {
     lenRef.current = len;
     setPathLen(len);
     setPoints([0, 1 / 3, 2 / 3, 1].map(f => { const pt = p.getPointAtLength(len * f); return { x: pt.x, y: pt.y }; }));
-    const pt0 = p.getPointAtLength(len * (baseStage / 3));
-    setRider({ x: pt0.x, y: pt0.y });
+    setRider(pointAt(p, len, baseStage / 3));
   }, [baseStage]);
 
   useEffect(() => {
@@ -285,7 +292,7 @@ export function LiveTrack({ order, onDispatch, onDelivered, onRestock }: {
       fracRef.current = v;
       setFrac(v);
       const p = pathRef.current;
-      if (p && lenRef.current) { const pt = p.getPointAtLength(lenRef.current * v); setRider({ x: pt.x, y: pt.y }); }
+      if (p && lenRef.current) setRider(pointAt(p, lenRef.current, v));
       if (k < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -328,10 +335,13 @@ export function LiveTrack({ order, onDispatch, onDelivered, onRestock }: {
           </g>
         ))}
         {rider && (
-          <g>
-            <circle className="track-pulse" cx={rider.x} cy={rider.y} r="12" fill="none" stroke={marker} strokeWidth="2" />
-            <circle cx={rider.x} cy={rider.y} r="9" fill={marker} stroke="var(--surface)" strokeWidth="2.5" />
-            <circle cx={rider.x} cy={rider.y} r="3.2" fill="#fff" />
+          <g transform={`translate(${rider.x} ${rider.y}) rotate(${rider.a})`}>
+            <circle className="track-pulse" r="16" fill="none" stroke={marker} strokeWidth="2" />
+            <rect x="-16" y="-9" width="20" height="14" rx="2.5" fill={marker} stroke="var(--surface)" strokeWidth="1.6" />
+            <path d="M4 -9 L11.5 -4.5 L11.5 5 L4 5 Z" fill={marker} stroke="var(--surface)" strokeWidth="1.6" strokeLinejoin="round" />
+            <rect x="-12.5" y="-6" width="9" height="7" rx="1" fill="var(--surface)" opacity=".92" />
+            <circle cx="-9" cy="7.5" r="3.2" fill="var(--ink)" stroke="var(--surface)" strokeWidth="1.3" />
+            <circle cx="8" cy="7.5" r="3.2" fill="var(--ink)" stroke="var(--surface)" strokeWidth="1.3" />
           </g>
         )}
       </svg>
@@ -339,7 +349,9 @@ export function LiveTrack({ order, onDispatch, onDelivered, onRestock }: {
       <div className="track-nodes">
         {nodeNames.map((name, i) => {
           const Icon = TRACK_ICONS[i];
-          const word = i < stage ? 'Done' : i === stage ? (returned ? 'Returned' : order.status === 'Delivered' ? 'Signed' : 'Now') : i === stage + 1 ? 'Next' : 'Pending';
+          const donePhase = ['Packed', 'Handed over', 'Out for delivery', 'Delivered'];
+          const nowPhase = ['Packing', 'In transit', 'Out for delivery', 'Delivered'];
+          const word = i < stage ? donePhase[i] : i === stage ? (returned ? 'Returned' : order.status === 'Delivered' ? 'Delivered' : nowPhase[i]) : i === stage + 1 ? 'Next stop' : 'Scheduled';
           return (
             <div className="track-node" key={name}>
               <span className="alert-ic" style={{ background: i <= stage ? 'var(--brand-bg)' : 'var(--surface)', color: i <= stage ? 'var(--brand-d)' : 'var(--ink3)' }}><Icon size={15} /></span>

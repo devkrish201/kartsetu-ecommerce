@@ -1,0 +1,12 @@
+/* Customer photo tiles in review rows — product art stands in for uploaded photos (demo). */
+.rev-photos { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 2px; }
+.rev-photo {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}

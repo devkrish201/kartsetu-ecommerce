@@ -1,6 +1,14 @@
 import { useState } from 'react';
-import { Check, ImageIcon, MessageCircle, Sparkles, Star } from './icons';
+import { Check, MessageCircle, Sparkles, Star } from './icons';
 import { Avatar } from './ui';
+import { ProductArt } from './ProductArt';
+import './ReviewsPage.css';
+
+const REV_SKU: Record<string, string> = {
+  'Kesar Hair Oil': 'KC-HO-001',
+  'Vitamin C Serum': 'KC-SR-007',
+  'Lip Balm': 'KC-LB-021',
+};
 import { IsoStarCluster } from './illustrations';
 import { CountVal } from './Count';
 import { SegBar } from './SegBar';
@@ -43,17 +51,26 @@ export function ReviewsPage({ ctx }: { ctx: Ctx }) {
         {shownReviews.map((r, idx) => (
           <div key={r.id} style={{ padding: '18px 20px', borderTop: idx > 0 ? '1px solid var(--line)' : 'none' }}>
           <div className="between">
-            <div className="row"><Avatar name={r.name} size={28} className="sm" /><div><b>{r.name}</b><div className="caption">{r.product} · {r.time}</div></div></div>
+            <div className="row" style={{ gap: 10 }}><Avatar name={r.name} size={30} className="sm" /><div><b>{r.name}</b><div className="caption">{r.product} · {r.time}</div></div><ProductArt sku={REV_SKU[r.product] ?? 'KC-HO-001'} name={r.product} size={38} /></div>
             <span className="row" style={{ gap: 2 }} role="img" aria-label={`${r.stars} out of 5 stars`}>{[0, 1, 2, 3, 4].map(i => <Star key={i} size={14} strokeWidth={1.5} color="var(--accent)" fill={i < r.stars ? 'var(--accent)' : 'none'} />)}</span>
           </div>
           <p style={{ margin: '10px 0' }}>{r.text}</p>
-          {r.photos > 0 && <span className="chip static"><ImageIcon size={14} /> {r.photos} photos</span>}
+          {r.photos > 0 && (
+            <div className="rev-photos" aria-label={`${r.photos} customer photos`}>
+              {Array.from({ length: r.photos }).map((_, i) => (
+                <span key={i} className="rev-photo" role="img" aria-label={`Customer photo ${i + 1} of ${r.photos} — ${r.product}`}>
+                  <ProductArt sku={REV_SKU[r.product] ?? 'KC-HO-001'} name={r.product} size={42} />
+                </span>
+              ))}
+            </div>
+          )}
           {r.replied ? (
             <div className="banner" style={{ margin: '12px 0 0', background: 'var(--surface2)', borderColor: 'var(--line)', color: 'var(--ink2)' }}>
               <MessageCircle size={16} /><span><b>Your reply:</b> {r.reply}</span>
             </div>
           ) : (
             <div className="row" style={{ marginTop: 12, flexWrap: 'wrap' }}>
+              <Avatar name="Aarav Mehta" size={32} />
               <input className="input" style={{ flex: '1 1 220px' }} placeholder="Write a reply…" value={drafts[r.id] ?? ''} onChange={e => setDrafts(d => ({ ...d, [r.id]: e.target.value }))} aria-label={`Reply to ${r.name}`} />
               <div className="row">
                 <button className="btn btn-secondary" onClick={() => {

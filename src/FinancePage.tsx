@@ -8,6 +8,7 @@ import { Sparkline, Waterfall } from './charts';
 import { IsoWallet } from './illustrations';
 import { CountVal } from './Count';
 import { StatArt } from './StatArt';
+import { ProductArt } from './ProductArt';
 import { TableShell } from './Table';
 import { ExportBtn, PageHead, type Ctx } from './pages2';
 import './FinancePage.css';
@@ -76,7 +77,7 @@ export function FinancePage({ ctx }: { ctx: Ctx }) {
               <tbody>
                 {PAYOUTS.map(p => (
                   <tr key={p.period}>
-                    <td className="bold">{p.period}</td>
+                    <td className="bold"><span className="row" style={{ gap: 7 }}><StatArt kind="revenue" size={24} />{p.period}</span></td>
                     <td className="num">{inr(p.gross)}</td>
                     <td className="num muted">−{inr(p.fees)}</td>
                     <td className="num muted">−{inr(p.tds)}</td>
@@ -128,7 +129,7 @@ export function FinancePage({ ctx }: { ctx: Ctx }) {
             <tbody>
               {refundRows.map(o => (
                 <tr key={o.id}>
-                  <td className="bold">{o.id}</td>
+                  <td><span className="row" style={{ gap: 8 }}><ProductArt sku={o.items[0].sku} name={o.items[0].name} size={32} /><b>{o.id}</b></span></td>
                   <td>{o.customer}</td>
                   <td className="num">{inr(o.total)}</td>
                   <td>{o.payment === 'COD' ? 'Bank transfer' : 'Source · ' + o.payment}</td>

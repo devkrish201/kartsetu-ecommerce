@@ -521,4 +521,29 @@ Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --st
 - **Ring overlap (user crop):** the goal ring's center sub-label sat over the arc/pace-marker at 132px. Fixed by enlarging the ring to 142px and removing the in-ring sub-label — the same information already lives in the caption under the ring ("₹18.42L of ₹25L · 10 days left"), so nothing was lost. Re-shot: `../qa/qa10-dashboard-1440.png`.
 - **Git:** everything committed as `7a487ea` ("feat: rebuild KartSetu into alive 2026 dashboard system", 75 files incl. force-added AUDIT/FIGMA/AGENTS docs past the `*.md` gitignore) and **pushed to origin/main** (e92b113..7a487ea). Working tree clean after this note's follow-up docs commit.
 
+## Addendum round 25 — header/login/reviews/finance/shipping alive pass (2026-12-16)
+
+User pasted the topbar, login complaint (+91/title placement), Reviews rows, Finance payouts/refunds, and Shipping tracking/carriers/rates, demanding: no basic areas, real truck animation with packing→handling→shipping→destination steps clearly visualized, use all skills, skip nothing.
+
+Found with Python Playwright (webapp-testing skill, recon-then-action on the live dev server):
+- Desktop login geometry actually correct (cc chip abuts input, no overlap); real defects were mobile: form below the fold, stat chips orphan-wrapping (2+1), and IsoDashboardPlanes' heavy ground-shadow blob. Fixed: chips now 3-across nowrap, planes capped 210px on mobile with softened shadow (opacity .28→.13), tighter panel/title spacing, steps→title gap 22→14px, +91 chip transparent with tabular numerals. Mobile shot verified: input above fold.
+- Topbar: sticky bar now translucent with backdrop blur (functional, content scrolls under), search pill gets surface2 ground + line border + hover lift/shadow + focus ring (was transparent/borderless = "basic").
+
+Rebuilt/alive upgrades:
+- **Reviews rows**: product art in every header, customer-photo tiles replace the "2 photos" chip, composer gains "you" avatar. (`ReviewsPage.css` new.)
+- **Finance**: payout Period cells carry coin-stack art; Refunds Order cells carry ProductArt.
+- **LiveTrack vehicle**: pulsing dot replaced by an actual truck (cargo box + parcel + cab + wheels) that **rotates along the route tangent** as it animates; node captions are now phase verbs — Packed / Handed over / Out for delivery / Delivered, current step Packing/In transit/…, next Scheduled. `overflow:visible` on the SVG so the truck never clips at route ends.
+
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]`, overflow 0) · shots `../qa/qa22-login-390.png`, `qa15-shipping-1440.png` (truck mid-route at Hub, phase captions), `qa9-reviews-1440.png` (photo tiles + composer avatar), python probe consoleErrors `[]`.
+
+## Addendum round 26 — product item SVGs recreated unique + alive (2026-12-16)
+
+User screenshots showed the old ProductArt thumbnails washed out (pale tiles, thin lines, details lost at 32–40px) and demanded entirely new, unique, animated vector logos per item — no generic AI shapes.
+
+- **Deleted:** old `ProductArt` + palette from `src/ui.tsx` (~5,800 chars, round 23's file replaced wholesale).
+- **New `src/ProductArt.tsx` + `src/ProductArt.css`:** unique-per-SKU silhouettes — kesar bottle (saffron-strand label, ridged cap), **twin duo bottles** for KC-HO-002 (new `duo` kind, SKU override before kind prop), dropper with bulb + falling droplet, neem tube with leaf mark, rose spray with petal + mist puffs, open balm tin with balm swirl, turmeric jar with ajar lid + mound, neem comb with leaf spine. Deep saturated duotone fills, 1.75px dark-tone keylines, stronger tile tint + border.
+- **Alive motion (CSS, transform-box fill-box):** oil slosh sway + rising bubbles (bottle/duo), looping serum droplet fall, spray mist puffs, balm swirl sway, hover lid-lift (jar) / cap-twist (tube) / tile lift. Idle loops limited to droplet/bubbles/mist/swirl; everything killed under `prefers-reduced-motion`. Computed styles verified in browser (`pkSlosh`, `pkMist` active), hover element shots taken.
+
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]`, overflow 0) · shots `../qa/qa23-art-row-1440.png` (duo readable at 40px), `qa23-art-spray-hover.png` (mist visible on hover).
+
 Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]`, overflow 0). Remaining intentional deviations (≤2): centered hero (Notion/Linear pattern, documented) and soft hero background tint (brand, detector-clean).

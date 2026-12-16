@@ -190,7 +190,7 @@ export function IsoDashboardPlanes({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 280 132" fill="none" className={className} style={{ width: '100%', maxWidth: 280, height: 'auto', display: 'block' }} aria-hidden="true">
       {/* Ground glow ellipse */}
-      <ellipse cx="140" cy="118" rx="108" ry="12" fill="rgb(0 0 0 / .28)" />
+      <ellipse cx="140" cy="116" rx="92" ry="7" fill="rgb(0 0 0 / .13)" />
       {/* Base navy dashboard plane */}
       <polygon points="140,26 250,62 140,104 30,68" fill="#132B4A" stroke="#33557D" strokeWidth="1.5" strokeLinejoin="round" />
       {/* Inset chart panel plane */}
