@@ -5,7 +5,16 @@ import {
   type IconProps,
 } from './icons';
 import { Field, LiveDot, LogoMark, Modal, type ToastInput } from './ui';
-import { ProductArt } from './ProductArt';
+import pkg3d from './assets/3d/package_3d.png';
+import receipt3d from './assets/3d/receipt_3d.png';
+import truck3d from './assets/3d/delivery_truck_3d.png';
+import card3d from './assets/3d/credit_card_3d.png';
+import chart3d from './assets/3d/chart_increasing_3d.png';
+import money3d from './assets/3d/money_bag_3d.png';
+import phone3d from './assets/3d/mobile_phone_3d.png';
+import bags3d from './assets/3d/shopping_bags_3d.png';
+import returns3d from './assets/3d/counterclockwise_arrows_button_3d.png';
+import bullseye3d from './assets/3d/bullseye_3d.png';
 import {
   IsoAnalyticsBlocks, IsoChatBubbles, IsoDeliveryBox, IsoGstSeal,
   IsoChannels, IsoProductBox, IsoShelf, IsoStarCluster, IsoWallet,
@@ -76,8 +85,10 @@ export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme 
       <main>
       <header className="lp-hero4">
         <span className="lp-hero4-ghost" aria-hidden="true">Seller OS — Indore</span>
+        <img src={truck3d} alt="" className="lp-float-icon lp-float-truck" aria-hidden="true" />
+        <img src={bullseye3d} alt="" className="lp-float-icon lp-float-bullseye" aria-hidden="true" />
         <span className="lp-hero4-badge"><LiveDot /> Seller OS · Live demo</span>
-        <h1 className="lp-h1">Sell <span className="lp-h1-chip" aria-hidden="true"><ProductArt sku="KC-HO-001" name="Kesar Hair Oil 200ml" size={38} /></span> everywhere.<br />Manage it all in <span className="lp-h1-chip lp-h1-chip-txt"><Check size={16} strokeWidth={2.5} /> ₹1,597 · UPI Paid</span><br /><span className="em">one place.</span> <span className="lp-h1-chip lp-h1-chip-txt"><FileText size={16} /> 214 GST invoices</span></h1>
+        <h1 className="lp-h1">Sell <span className="lp-h1-chip" aria-hidden="true"><img src={bags3d} alt="" className="lp-h1-img" /></span> everywhere.<br />Manage it all in <span className="lp-h1-chip lp-h1-chip-txt"><Check size={16} strokeWidth={2.5} /> ₹1,597 · UPI Paid</span><br /><span className="em">one place.</span> <span className="lp-h1-chip lp-h1-chip-txt"><FileText size={16} /> 214 GST invoices</span></h1>
         <div className="lp-hero4-row">
           <div className="lp-hero4-copy">
             <p className="lp-sub">Orders, GST, payouts and WhatsApp for your own store, Amazon, Flipkart and Meesho — one dashboard, no midnight Excel.</p>
@@ -96,6 +107,9 @@ export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme 
             ))}
           </div>
           <p className="lp-hero4-trust"><span className="lp-hero4-dot" aria-hidden="true" /> <span style={{ flex: 1 }}><b style={{ color: '#fff' }}>4.8/5</b> from 2,400+ brands · No card required · Sample data</span></p>
+          <div className="lp-hero4-logos" role="group" aria-label="Integrations">
+            <span>Razorpay</span><span>Delhivery</span><span>Amazon</span><span>Flipkart</span><span>Meesho</span><span>WhatsApp Business</span><span>Tally</span>
+          </div>
         </div>
           <div className="lp-receipt-wrap">
             <span className="lp-stamp" aria-hidden="true"><Check size={20} strokeWidth={2.5} /> GSTIN<br />VERIFIED</span>
@@ -108,19 +122,30 @@ export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme 
               <span className="lp-receipt-row"><span>Vitamin C Serum ×1</span><span className="num">₹899</span></span>
               <span className="lp-receipt-row"><span>Shipping</span><span className="num">₹49</span></span>
               <span className="lp-receipt-row lp-receipt-total"><span>Total paid · UPI</span><b className="num">₹1,597</b></span>
+              <span className="lp-receipt-row"><span>Order #10481 · COD</span><span className="num">₹899</span></span>
+              <span className="lp-receipt-row"><span>Payout · HDFC••4821</span><span className="num">₹4,72,470</span></span>
               <span className="lp-receipt-sep" aria-hidden="true" />
               <span className="lp-receipt-barcode" aria-hidden="true" />
               <span className="lp-receipt-sub" style={{ display: 'block' }}>AWB 771209388 · Delhivery<br />Label printed · 4 PM pickup</span>
+              <span className="lp-receipt-sub" style={{ display: 'block', marginTop: 8 }}>Thank you · Kesar &amp; Co.</span>
+              <svg className="lp-receipt-sign" viewBox="0 0 120 24" aria-hidden="true"><path d="M4 16 C 20 4, 30 22, 44 12 S 74 4, 88 14 S 108 18, 116 10" /></svg>
             </button>
           </div>
         </div>
-        <div className="lp-hero4-logos" role="group" aria-label="Integrations">
-          <span>Razorpay</span><span>Delhivery</span><span>Amazon</span><span>Flipkart</span><span>Meesho</span><span>WhatsApp Business</span><span>Tally</span>
+        <div className="lp-hero4-details">
+          {([[pkg3d, '4 PM pickup', '14 labels queued'], [phone3d, '3 COD orders', 'awaiting confirm'], [card3d, 'Payout lands Fri', '₹4,72,470 · HDFC••4821']] as [string, string, string][]).map(([src, t, s]) => (
+            <span key={t} className="lp-detail-item"><img src={src} alt="" className="lp-detail-icon" aria-hidden="true" /><span><b>{t}</b><span className="lp-detail-sub">{s}</span></span></span>
+          ))}
         </div>
         <div className="lp-marquee" aria-hidden="true"><div className="lp-marquee-track">{[...['Orders', 'GST invoices', 'Payouts', 'WhatsApp', 'RTO queue', 'Amazon sync', 'Flipkart sync', 'Meesho sync', 'AWB labels', 'COD confirm'], ...['Orders', 'GST invoices', 'Payouts', 'WhatsApp', 'RTO queue', 'Amazon sync', 'Flipkart sync', 'Meesho sync', 'AWB labels', 'COD confirm']].map((w, i) => <span key={i} className="lp-marquee-item">{w}<i /></span>)}</div></div>
         <div className="lp-hero4-metrics" role="group" aria-label="Demo metrics">
-          {[['₹18.4L', 'Net revenue · Jan (demo)'], ['214', 'GST invoices ready'], ['6.8%', 'RTO rate tracked daily'], ['4.2×', 'Blended ad ROAS']].map(([n, l]) => (
-            <div className="lp-metric" key={l}><div className="lp-metric-n num">{n}</div><div className="lp-metric-l">{l}</div></div>
+          {([['₹18.4L', 'Net revenue · Jan (demo)', money3d], ['214', 'GST invoices ready', receipt3d], ['6.8%', 'RTO rate tracked daily', returns3d], ['4.2×', 'Blended ad ROAS', chart3d]] as [string, string, string][]).map(([n, l, icon]) => (
+            <span className="lp-metric2" key={l}>
+              <img src={icon} alt="" className="lp-metric-icon" aria-hidden="true" />
+              <span className="lp-metric-n num">{n}</span>
+              <svg className="lp-metric-line" viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 30 2, 90 2, 118 5" /></svg>
+              <span className="lp-metric-l">{l}</span>
+            </span>
           ))}
         </div>
       </header>

@@ -742,3 +742,15 @@ Answering by breaking the template completely (no card grids, no split panels, n
 - Mobile: headline chips wrap editorially, receipt centers below copy, marquee bleeds edge-to-edge, metrics wrap inline.
 
 Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0) · shots `../qa/qa34-hero-poster-1440.png`, `qa34-hero-poster-390.png` (viewed). Committed + pushed with this note.
+
+## Addendum round 44 — unique metrics section, filled hero voids, open-source 3D icons (2026-12-16)
+
+User directive: rebuild the metrics strip as a different, unique non-box section; fix all blank spaces in the hero at every responsive width; download 3D items from GitHub (open-source provider) and replace the generic-looking icons.
+
+3D assets: Microsoft Fluent Emoji (MIT, github.com/microsoft/fluentui-emoji) 3D PNGs downloaded into `src/assets/3d/` (321KB total, 20–43KB each): package, receipt, delivery truck, credit card, chart increasing, money bag, mobile phone, shopping bags, counterclockwise arrows, bullseye. Added missing `src/vite-env.d.ts` for PNG module types.
+
+- **Metrics section:** no boxes/borders — each metric is a big number (34px) with a hand-drawn amber underline that strokes in (staggered), its label under it, and a floating 3D icon overlapping the number's top-left, gently bobbing (money bag ₹, receipt 214, returns arrows 6.8%, chart 4.2×).
+- **Voids filled:** receipt lengthened (COD + payout rows, thank-you + signature squiggle); logos row moved into the copy column pinned to its bottom; a detail strip (3D package/phone/card icons: 4 PM pickup · COD awaiting · payout Fri) fills the row-to-marquee gap; floating 3D truck + bullseye occupy the right-side empty air (desktop only); gaps tightened (hero padding, row/marquee margins). Headline bottle chip replaced by the 3D shopping-bags render.
+- Verified at 1920 / 1440 / 1024 / 768 / 390 — overflow 0 at every width, no blank bands.
+
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0) · shots `../qa/qa34-hero-poster3-1440.png`, `qa44-hero-1024.png`, `qa44-hero-768.png`, `qa34-hero-poster2-390.png` (viewed). Committed + pushed with this note.

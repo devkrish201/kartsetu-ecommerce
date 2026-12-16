@@ -1377,7 +1377,7 @@ tr.clickable:focus-visible { outline: 2px solid var(--brand); outline-offset: -2
 .lp-btn-outline-dark { border: 1.5px solid rgb(255 255 255 / .5); color: #fff; background: transparent; }
 .lp-btn-outline-dark:hover { background: rgb(255 255 255 / .1); }
 
-.lp-hero4 { position: relative; display: block; padding: 52px 48px 30px; overflow: hidden; background: var(--lp-navy-grad); color: #fff; }
+.lp-hero4 { position: relative; display: block; padding: 46px 48px 26px; overflow: hidden; background: var(--lp-navy-grad); color: #fff; }
 .lp-hero4::before {
   content: "";
   position: absolute;
@@ -1386,7 +1386,7 @@ tr.clickable:focus-visible { outline: 2px solid var(--brand); outline-offset: -2
   background-size: auto, 22px 22px;
   pointer-events: none;
 }
-.lp-hero4-copy { position: relative; z-index: 1; min-width: 0; flex: 1; max-width: 560px; }
+.lp-hero4-copy { position: relative; z-index: 1; min-width: 0; flex: 1; max-width: 560px; display: flex; flex-direction: column; }
 .lp-hero4 .lp-h1 { color: #fff; margin: 0 0 16px; max-width: 560px; }
 .lp-hero4 .lp-h1 .em { color: var(--amber-bright); }
 .lp-hero4 .lp-sub { color: var(--lp-navy-mut); margin: 0 0 26px; }
@@ -1411,7 +1411,7 @@ tr.clickable:focus-visible { outline: 2px solid var(--brand); outline-offset: -2
 .lp-h1-chip { display: inline-flex; align-items: center; gap: 7px; background: #fff; border-radius: 99px; padding: .1em .3em .1em .14em; margin: 0 .06em; vertical-align: middle; box-shadow: 0 4px 10px rgb(0 0 0 / .18); line-height: 1; }
 .lp-h1-chip-txt { font-size: .34em; font-weight: 800; letter-spacing: -.01em; color: var(--success); padding: .5em .9em; }
 .lp-h1-chip-txt svg { flex: none; }
-.lp-hero4-row { display: flex; gap: 48px; align-items: flex-start; margin-top: 28px; position: relative; z-index: 1; }
+.lp-hero4-row { display: flex; gap: 48px; align-items: stretch; margin-top: 22px; position: relative; z-index: 1; }
 .lp-hero4-copy .lp-sub { margin: 0 0 24px; max-width: 46ch; }
 .lp-receipt-wrap { position: relative; width: min(340px, 100%); margin-left: auto; margin-top: 10px; flex: none; filter: drop-shadow(0 24px 40px rgb(0 0 0 / .35)); }
 .lp-receipt { --lp-ink: #0B1F3A; --lp-mut: #4C5E78; position: relative; width: 100%; background: #fff; color: var(--lp-ink); border: 0; font: inherit; text-align: left; cursor: pointer; padding: 20px 18px 24px; transform: rotate(2deg); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 95% 100%, 90% calc(100% - 8px), 85% 100%, 80% calc(100% - 8px), 75% 100%, 70% calc(100% - 8px), 65% 100%, 60% calc(100% - 8px), 55% 100%, 50% calc(100% - 8px), 45% 100%, 40% calc(100% - 8px), 35% 100%, 30% calc(100% - 8px), 25% 100%, 20% calc(100% - 8px), 15% 100%, 10% calc(100% - 8px), 5% 100%, 0 calc(100% - 8px)); }
@@ -1424,7 +1424,7 @@ tr.clickable:focus-visible { outline: 2px solid var(--brand); outline-offset: -2
 .lp-receipt-barcode { display: block; height: 34px; margin: 4px 12px 6px; background: repeating-linear-gradient(90deg, #0B1F3A 0 2px, transparent 2px 5px, #0B1F3A 5px 6px, transparent 6px 11px, #0B1F3A 11px 14px, transparent 14px 18px); opacity: .85; }
 .lp-stamp { position: absolute; top: -24px; right: -18px; width: 96px; height: 96px; border: 2px dashed var(--amber-bright); border-radius: 50%; color: var(--amber-bright); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; transform: rotate(10deg); background: rgb(11 31 58 / .3); font-size: 8.5px; font-weight: 800; letter-spacing: .12em; text-align: center; line-height: 1.6; z-index: 2; }
 .lp-hero4-ghost { position: absolute; right: 14px; top: 150px; writing-mode: vertical-rl; font-size: 13px; font-weight: 800; letter-spacing: .5em; text-transform: uppercase; color: rgb(255 255 255 / .16); pointer-events: none; z-index: 0; }
-.lp-marquee { margin: 36px -48px 0; border-top: 1px solid rgb(255 255 255 / .14); border-bottom: 1px solid rgb(255 255 255 / .14); padding: 13px 0; overflow: hidden; position: relative; z-index: 1; }
+.lp-marquee { margin: 28px -48px 0; border-top: 1px solid rgb(255 255 255 / .14); border-bottom: 1px solid rgb(255 255 255 / .14); padding: 13px 0; overflow: hidden; position: relative; z-index: 1; }
 .lp-marquee-track { display: flex; width: max-content; animation: lpMarquee 26s linear infinite; }
 .lp-marquee-item { display: inline-flex; align-items: center; gap: 34px; padding-right: 34px; font-size: 13px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--lp-navy-mut); white-space: nowrap; }
 .lp-marquee-item i { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); flex: none; }
@@ -1440,10 +1440,42 @@ tr.clickable:focus-visible { outline: 2px solid var(--brand); outline-offset: -2
   .lp-marquee-track { animation: none !important; }
 }
 
-.lp-hero4-logos { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px 26px; padding: 26px 0 0; color: var(--sidebar-hero-mut); font-weight: 700; font-size: 13.5px; }
-.lp-hero4-metrics { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 26px; padding: 24px 0 2px; }
-.lp-metric-n { font-family: "Manrope", sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
-.lp-metric-l { display: inline; color: var(--lp-navy-mut); font-size: 12.5px; margin-left: 8px; }
+.lp-hero4-logos { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: auto; border-top: 1px solid rgb(255 255 255 / .14); padding-top: 16px; color: var(--sidebar-hero-mut); font-weight: 700; font-size: 13.5px; }
+.lp-hero4-metrics { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 30px 58px; padding: 34px 0 6px; margin-top: 4px; }
+.lp-metric2 { position: relative; display: inline-flex; flex-direction: column; padding-top: 14px; }
+.lp-metric-icon { position: absolute; top: -18px; left: -10px; width: 46px; height: 46px; object-fit: contain; transform: rotate(-8deg); animation: lpFloat 3.6s ease-in-out infinite; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .3)); }
+.lp-metric2:nth-child(2) .lp-metric-icon { animation-delay: .5s; }
+.lp-metric2:nth-child(3) .lp-metric-icon { animation-delay: 1s; }
+.lp-metric2:nth-child(4) .lp-metric-icon { animation-delay: 1.5s; }
+@keyframes lpFloat { 0%, 100% { transform: rotate(-8deg) translateY(0); } 50% { transform: rotate(-5deg) translateY(-5px); } }
+.lp-metric-n { font-family: "Manrope", sans-serif; font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.lp-metric-line { width: 118px; height: 8px; margin-top: 3px; }
+.lp-metric-line path { fill: none; stroke: var(--amber); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 130; stroke-dashoffset: 130; animation: lpDraw .9s var(--ease-out) forwards; }
+.lp-metric2:nth-child(2) .lp-metric-line path { animation-delay: .18s; }
+.lp-metric2:nth-child(3) .lp-metric-line path { animation-delay: .36s; }
+.lp-metric2:nth-child(4) .lp-metric-line path { animation-delay: .54s; }
+@keyframes lpDraw { to { stroke-dashoffset: 0; } }
+.lp-metric-l { color: var(--lp-navy-mut); font-size: 12.5px; margin-top: 4px; }
+.lp-hero4-details { display: flex; flex-wrap: wrap; gap: 14px 44px; margin-top: 30px; position: relative; z-index: 1; }
+.lp-detail-item { display: inline-flex; align-items: center; gap: 11px; color: #fff; font-size: 13.5px; }
+.lp-detail-icon { width: 38px; height: 38px; object-fit: contain; flex: none; animation: lpFloat 4s ease-in-out infinite; }
+.lp-detail-item:nth-child(2) .lp-detail-icon { animation-delay: .6s; }
+.lp-detail-item:nth-child(3) .lp-detail-icon { animation-delay: 1.2s; }
+.lp-detail-sub { display: block; color: var(--lp-navy-mut); font-size: 12px; margin-top: 1px; }
+.lp-float-icon { position: absolute; object-fit: contain; pointer-events: none; z-index: 0; filter: drop-shadow(0 10px 16px rgb(0 0 0 / .35)); animation: lpFloat 5s ease-in-out infinite; }
+.lp-float-truck { right: 392px; bottom: 196px; width: 92px; height: 92px; }
+.lp-float-bullseye { left: 52%; top: 540px; width: 52px; height: 52px; animation-delay: 1.4s; }
+.lp-h1-img { height: .95em; width: auto; display: block; }
+.lp-receipt-sign { display: block; width: 120px; height: 24px; margin: 6px auto 0; }
+.lp-receipt-sign path { fill: none; stroke: #334155; stroke-width: 2; stroke-linecap: round; }
+@media (max-width: 1100px) {
+  .lp-float-icon { display: none; }
+  .lp-hero4-logos { margin-top: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-metric-icon, .lp-detail-icon, .lp-float-icon, .lp-metric-line path { animation: none !important; }
+  .lp-metric-line path { stroke-dashoffset: 0; }
+}
 @media (max-width: 1100px) {
   .lp-hero4 { padding: 40px 24px 28px; }
   .lp-hero4 .lp-h1 { max-width: none; }
