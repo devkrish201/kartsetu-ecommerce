@@ -3,6 +3,14 @@
    ribbon-M (Meesho), bold W (WooCommerce), striped awning (own storefront). Brand hexes live here only. */
 export type ChannelId = 'amazon' | 'flipkart' | 'meesho' | 'woocommerce' | 'storefront';
 
+export function channelIdFor(name: string): ChannelId {
+  if (name === 'Amazon') return 'amazon';
+  if (name === 'Flipkart') return 'flipkart';
+  if (name === 'Meesho') return 'meesho';
+  if (name.startsWith('Woo')) return 'woocommerce';
+  return 'storefront';
+}
+
 export function ChannelArt({ id, size = 42 }: { id: ChannelId; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true" style={{ display: 'block', flex: 'none' }}>

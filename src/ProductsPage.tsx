@@ -3,6 +3,7 @@ import { AlertTriangle, Boxes, CheckCircle2, ChevronRight, CircleDot, IndianRupe
 import { inr, type Product } from './data';
 import { EmptyState, Field, Modal, Pagination, Pill, SortIcon } from './ui';
 import { ProductArt } from './ProductArt';
+import { ChannelArt, channelIdFor } from './ChannelArt';
 import { IsoProductBox } from './illustrations';
 import { CountVal } from './Count';
 import { StatArt } from './StatArt';
@@ -120,14 +121,14 @@ export function ProductsPage({ ctx }: { ctx: Ctx }) {
               </tr>
             </thead>
             <tbody>
-              {list.slice((pg - 1) * pageSize, pg * pageSize).map(p => (
-                <tr key={p.id}>
+              {list.slice((pg - 1) * pageSize, pg * pageSize).map((p, pi) => (
+                <tr key={p.id} className="cust-row" style={{ animationDelay: `${pi * 35}ms` }}>
                   <td><input type="checkbox" checked={sel.includes(p.id)} onChange={e => setSel(s => e.target.checked ? [...s, p.id] : s.filter(x => x !== p.id))} aria-label={`Select ${p.name}`} /></td>
                   <td><div className="row"><ProductArt sku={p.sku} name={p.name} kind={p.art} /><div><div className="bold">{p.name}</div><div className="caption">{p.sku} · GST {p.gst}% · {p.units} sold</div></div></div></td>
                   <td data-l="Price" className="num"><div><span className="price">{p.price ? inr(p.price) : '—'}</span>{p.price > 0 && p.mrp > p.price && <><span className="mrp"> {inr(p.mrp)}</span><span className="disc">−{Math.round((1 - p.price / p.mrp) * 100)}%</span></>}</div></td>
-                  <td data-l="Margin" className="num">{p.price ? Math.round((1 - p.cost / p.price) * 100) + '%' : '—'}</td>
+                  <td data-l="Margin" className="num">{p.price ? (() => { const m = Math.round((1 - p.cost / p.price) * 100); return <span className="pill num" style={m >= 55 ? { background: 'var(--success-bg)', color: 'var(--success)' } : m >= 35 ? { background: 'var(--warn-bg)', color: 'var(--warn)' } : { background: 'var(--danger-bg)', color: 'var(--danger)' }}>{m}%</span>; })() : '—'}</td>
                   <td data-l="Stock" className="num"><div><div className="row" style={{ gap: 6, justifyContent: 'flex-end' }}><b style={{ color: p.status === 'Active' && p.stock <= p.reorder ? 'var(--warn)' : undefined }}>{p.stock}</b> <span className="caption">/ {p.reorder}</span>{p.stock <= p.reorder && p.status === 'Active' && <Pill bg="var(--warn-bg)" fg="var(--warn)"><AlertTriangle size={14} /> Low</Pill>}</div><span className="stockbar" role="img" aria-label={`Stock ${p.stock}, reorder point ${p.reorder}`}><i style={{ width: `${Math.min(100, (p.stock / (p.reorder * 2)) * 100)}%`, background: p.status === 'Active' && p.stock <= p.reorder ? 'var(--warn)' : 'var(--brand)' }} /></span></div></td>
-                  <td data-l="Channels">{p.channels.join(' · ') || '—'}</td>
+                  <td data-l="Channels">{p.channels.length > 0 ? <span className="row" style={{ gap: 5 }} role="img" aria-label={`Sold on ${p.channels.join(', ')}`}>{p.channels.map(ch => <ChannelArt key={ch} id={channelIdFor(ch)} size={26} />)}</span> : '—'}</td>
                   <td data-l="Status"><Pill bg={p.status === 'Active' ? 'var(--success-bg)' : p.status === 'Draft' ? 'var(--warn-bg)' : 'var(--surface2)'} fg={p.status === 'Active' ? 'var(--success)' : p.status === 'Draft' ? 'var(--warn)' : 'var(--ink2)'}>{p.status === 'Active' ? <CheckCircle2 size={14} /> : <CircleDot size={14} />} {p.status}</Pill></td>
                   <td data-l="Actions">
                     <div className="row" style={{ gap: 4, justifyContent: 'flex-end' }}>

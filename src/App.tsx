@@ -18,6 +18,7 @@ import { TableShell } from './Table';
 import { OrderPipeline } from './OrderPipeline';
 import { DashboardPage } from './DashboardPage';
 import { ProductArt } from './ProductArt';
+import { ChannelArt, channelIdFor } from './ChannelArt';
 import { ErrorBoundary } from './ErrorBoundary';
 import { useCountUp } from './charts';
 import { IsoBell, IsoDeliveryBox } from './illustrations';
@@ -743,16 +744,16 @@ function OrdersPage({ ctx, openOrder, onCreate }: { ctx: Ctx; openOrder: (id: st
               </tr>
             </thead>
             <tbody>
-              {paged.map(o => (
-                <tr key={o.id} className="clickable" tabIndex={0} onClick={() => openOrder(o.id)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openOrder(o.id); } }}>
+              {paged.map((o, oi) => (
+                <tr key={o.id} className="clickable cust-row" style={{ animationDelay: `${oi * 35}ms` }} tabIndex={0} onClick={() => openOrder(o.id)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openOrder(o.id); } }}>
                   <td onClick={e => e.stopPropagation()}><input type="checkbox" checked={sel.includes(o.id)} onChange={e => setSel(s => e.target.checked ? [...s, o.id] : s.filter(x => x !== o.id))} aria-label={`Select ${o.id}`} /></td>
-                  <td><b>{o.id}</b><div className="caption">{o.date}</div></td>
+                  <td><div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><span className="dash-ord-tile" aria-hidden="true">{o.customer.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase()}</span><span><div className="bold">{o.id}</div><div className="caption">{o.date}</div></span></div></td>
                   <td data-l="Customer"><div><div className="bold small">{o.customer}</div><div className="caption">{o.city}, {o.state}</div></div></td>
                   <td data-l="Items"><div className="row">{o.items.slice(0, 2).map(it => <ProductArt key={it.sku} sku={it.sku} name={it.name} size={34} />)}{o.items.length > 2 && <span className="caption">+{o.items.length - 2}</span>}</div></td>
-                  <td data-l="Payment">{o.payment === 'COD' ? <span className="pill" style={{ background: 'var(--warn-bg)', color: 'var(--warn)' }}><Clock size={14} /> COD</span> : <span className="small row" style={{ gap: 4, justifyContent: 'flex-end' }}><Check size={14} color="var(--success)" /> {o.payment}</span>}</td>
-                  <td data-l="Channel" className="small">{o.channel}</td>
+                  <td data-l="Payment">{o.payment === 'COD' ? <span className="pill" style={{ background: 'var(--warn-bg)', color: 'var(--warn)' }}><Clock size={14} /> COD</span> : <span className="pill" style={{ background: 'var(--success-bg)', color: 'var(--success)' }}><Check size={14} strokeWidth={2.5} /> {o.payment}</span>}</td>
+                  <td data-l="Channel"><span className="row small" style={{ gap: 7 }}><ChannelArt id={channelIdFor(o.channel)} size={26} />{o.channel}</span></td>
                   <td data-l="Amount" className="num bold">{inr(o.total)}</td>
-                  <td data-l="Status"><StatusPill status={o.status} /></td>
+                  <td data-l="Status">{o.status === 'New' && <span className="dash-new-dot" aria-hidden="true" />}<StatusPill status={o.status} /></td>
                 </tr>
               ))}
             </tbody>

@@ -685,3 +685,12 @@ Before-shots (`../qa/qa38-*-before-1440.png`) confirmed flat numeric grids. Rebu
 - **Today so far (Dashboard):** vertical timeline replaced with a horizontal Rapido-style tracker — dashed amber road with moving dashes, an animated truck that drives node-to-node and flips at the ends, per-event vector icon nodes (pickup/delivery/receiving/payment types), pulsing ring on the latest node, detail cards under each node (time/label/sub), inner horizontal scroll on small screens, live-append timer from round 37 still feeding it (chronological left→right, latest 5). All motion off under prefers-reduced-motion.
 
 Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. all rebuilt pages, overflow 0) · shots `../qa/qa38-channel-after-1440.png`, `qa38-rates-after-1440.png`, `qa38-customers-after-1440.png`, `qa37-today-after-1440.png` (truck caught mid-route; viewed). Committed + pushed with this note.
+
+## Addendum round 39 — Orders + Products tables made alive (continuation) (2026-12-16)
+
+Continuing the alive-table pattern to the next two core tables. Before-shots (`../qa/qa39-*-before-1440.png`): Orders rows were bare text with a plain "✓ UPI" and text-only channel; Products margin and channels were flat text.
+
+- **Orders (App.tsx inline page):** customer-initials tiles per row, unified payment pills (UPI/Card success chip, COD amber chip), bespoke ChannelArt brand tile per order channel, pulsing dot on New status, staggered row entrances. Search/sort/select/bulk/drawer handlers untouched. Shared `channelIdFor()` helper added to `src/ChannelArt.tsx`.
+- **Products:** margin rendered as traffic-light pills (success ≥55%, warn ≥35%, danger below), channels as brand-tile rows with screen-reader label, staggered row entrances. Sort/select/edit/archive/grid-view handlers untouched.
+
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. orders + dashboard, overflow 0) · shots `../qa/qa39-orders-after-1440.png`, `qa39-products-after-1440.png` (viewed). Committed + pushed with this note.
