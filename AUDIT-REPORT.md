@@ -516,6 +516,15 @@ User screenshots showed product thumbnails washed out: pale milky tiles, thin 1.
 
 Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]`, overflow 0) · shots `../qa/qa15-products-1440.png`, `qa7-orders-pipeline-1440.png` re-taken post-fix and viewed (art legible at 34px in Orders Items column).
 
+## Addendum round 28 — theme misunderstanding corrected; item tile backgrounds rebuilt flat (2026-12-16)
+
+Round 27 misread the user's complaint: they never asked to change the global theme — the theme used to draw the ITEM SVGs (ProductArt tile backgrounds) was the problem ("bg colors are very AI slop").
+
+- **Global theme reverted exactly:** `src/index.css`, `src/data.ts`, `src/App.tsx` restored from `ff95cb8` (Midnight Commerce tokens, navy/emerald/marigold, `midnight` palette id as default); `.impeccable/design-full.md` Colors block restored to the original text. The Ember Dawn experiment from round 27 is fully gone (no dangling references — grep clean).
+- **Item tile backgrounds rebuilt from scratch** (`src/ProductArt.tsx`): radial pastel wash (42% light → 24% fill over surface) replaced with a **flat solid tint** (`fill 15% over surface`) + tone border + inset bevel; glyph scaled 0.80→0.84 of tile. The gradient wash was the AI-slop tell; flat studio tiles match the flush table system. Round-26 unique silhouettes + motion untouched.
+
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]`, overflow 0) · shots `../qa/qa10-dashboard-1440.png` (Midnight theme restored, ring clean), `qa23-art-row-1440.png` (flat tile, duo legible). Committed + pushed with this note.
+
 ## Addendum round 24 — ring overlap fixed; rounds 1–24 committed + pushed (2026-12-16)
 
 - **Ring overlap (user crop):** the goal ring's center sub-label sat over the arc/pace-marker at 132px. Fixed by enlarging the ring to 142px and removing the in-ring sub-label — the same information already lives in the caption under the ring ("₹18.42L of ₹25L · 10 days left"), so nothing was lost. Re-shot: `../qa/qa10-dashboard-1440.png`.

@@ -29,16 +29,16 @@ export function ProductArt({ sku, name, size = 40, kind: kindProp }: { sku: stri
     <span
       className="thumb pk-thumb"
       style={{
-        background: `radial-gradient(circle at 30% 18%, color-mix(in srgb, ${light} 42%, var(--surface)), color-mix(in srgb, ${fill} 24%, var(--surface2)))`,
-        border: `1px solid color-mix(in srgb, ${tone} 26%, transparent)`,
+        background: `color-mix(in srgb, ${fill} 15%, var(--surface))`,
+        border: `1px solid color-mix(in srgb, ${tone} 34%, transparent)`,
         width: size,
         height: size,
-        boxShadow: 'inset 0 1px 0 rgb(255 255 255/.5), inset 0 -2px 5px rgb(11 31 58/.10), 0 2px 6px rgb(11 31 58/.10)',
+        boxShadow: 'inset 0 1px 0 rgb(255 255 255/.55), inset 0 -3px 6px rgb(11 31 58/.12), 0 2px 6px rgb(11 31 58/.10)',
       }}
       role="img"
       aria-label={name}
     >
-      <svg width={Math.round(size * 0.8)} height={Math.round(size * 0.8)} viewBox="0 0 28 28" fill="none" stroke={tone} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <svg width={Math.round(size * 0.84)} height={Math.round(size * 0.84)} viewBox="0 0 28 28" fill="none" stroke={tone} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <defs>
           <linearGradient id={`pa-${uid}`} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor={light} />
