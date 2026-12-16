@@ -8,7 +8,7 @@ import { Field, LiveDot, LogoMark, Modal, type ToastInput } from './ui';
 import { DashboardMock } from './LandingMock';
 import {
   IsoAnalyticsBlocks, IsoChatBubbles, IsoDeliveryBox, IsoGstSeal,
-  IsoProductBox, IsoShelf, IsoStarCluster, IsoWallet,
+  IsoChannels, IsoProductBox, IsoShelf, IsoStarCluster, IsoWallet,
 } from './illustrations';
 import { inr } from './data';
 
@@ -114,12 +114,17 @@ export default function Landing({ openDemo, toast, onLogin }: { openDemo: () => 
         <h2 className="lp-h2">Live in an afternoon</h2>
         <p className="lp-lead">No developers, no migration weekend. Most brands take their first order the same day.</p>
         <div className="lp-steps">
-          {[
-            ['Connect your store', 'Add your GSTIN, connect Razorpay for UPI, and link Amazon / Flipkart / Meesho — stock syncs both ways.'],
-            ['Import your catalogue', 'CSV, Excel or marketplace sync. HSN and GST rates map automatically; conflicts show up as a fix-list.'],
-            ['Ship your first order', 'Confirm COD on WhatsApp, print the label, hand over at the 4 PM pickup. GST invoice included.'],
-          ].map(([t, d], i) => (
-            <div className="lp-step" key={t}><span className="no">{i + 1}</span><h3>{t}</h3><p>{d}</p></div>
+          {([
+            ['Connect your store', 'Add your GSTIN, connect Razorpay for UPI, and link Amazon / Flipkart / Meesho — stock syncs both ways.', IsoChannels],
+            ['Import your catalogue', 'CSV, Excel or marketplace sync. HSN and GST rates map automatically; conflicts show up as a fix-list.', IsoProductBox],
+            ['Ship your first order', 'Confirm COD on WhatsApp, print the label, hand over at the 4 PM pickup. GST invoice included.', IsoDeliveryBox],
+          ] as [string, string, ComponentType<{ size?: number }>][]).map(([t, d, Art], i) => (
+            <div className="lp-step" key={t}>
+              <span className="lp-step-art" aria-hidden="true"><Art size={46} /></span>
+              <span className="no">{i + 1}</span>
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </div>
           ))}
         </div>
       </section>

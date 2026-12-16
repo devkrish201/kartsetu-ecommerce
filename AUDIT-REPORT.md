@@ -578,3 +578,13 @@ User screenshots showed the old ProductArt thumbnails washed out (pale tiles, th
 Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]`, overflow 0) · shots `../qa/qa23-art-row-1440.png` (duo readable at 40px), `qa23-art-spray-hover.png` (mist visible on hover).
 
 Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]`, overflow 0). Remaining intentional deviations (≤2): centered hero (Notion/Linear pattern, documented) and soft hero background tint (brand, detector-clean).
+
+## Addendum round 31 — "Live in an afternoon" steps rebuilt for all displays (2026-12-16)
+
+User directive: screenshot the section, check UI problems at every display width, fix against Dribbble/ThemeForest patterns.
+
+Before-shots at 1440/1024/768/390 (`../qa/qa31-steps-*.png`, Python Playwright) confirmed: bare number + text steps on transparent ground, large empty voids, dashed connector present >=1001px but hidden below, zero visuals — generic template steps.
+
+Fix (content unchanged): steps are now connected journey cards — tinted surface + border + radius 16, per-step bespoke iso art (IsoChannels / IsoProductBox / IsoDeliveryBox at 46px), colored number badges (emerald/amber/terracotta) pinned top-right overlapping card edge with ground ring, dashed connector retained on desktop between cards. Verified at 1440 (3-col + connector), 1024 (3-col), 768 (stacked, badges/art intact), 390 (stacked, 0px overflow, consoleErrors []) — screenshots viewed.
+
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0). Committed + pushed with this note.
