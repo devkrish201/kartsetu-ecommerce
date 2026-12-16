@@ -537,6 +537,16 @@ Fresh before-shots (`../qa/qa24-landing-before-*.png`, Python Playwright on the 
 
 Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing on navy, overflow 0) · shots `../qa/qa24-landing-after-1440.png`, `qa24-landing-after-mid-1440.png`, `qa24-pricing-after-1440.png`, `qa24-landing-after-390.png` (viewed). Committed + pushed with this note.
 
+## Addendum round 30 — testimonials/pricing/FAQ de-genericized (2026-12-16)
+
+User pasted the three sections calling them generic AI-looking; rebuilt all three (content/handlers unchanged):
+
+- **Testimonials:** identical 3-column top-border rows → asymmetric story wall. Rohit's story is a navy feature panel (big balanced quote, amber stars, giant "18% → 11%" RTO metric, who-row pinned bottom); Meera + Arjun are stacked white mini-cards with right-aligned outcome metrics. Old `.lp-testis/.lp-testi` CSS deleted.
+- **Pricing:** equal boxes → hierarchy: Growth (navy) raised −10px with taller padding, amber badge + amber checks; per-plan iso art (product box / delivery box / shelf) heads each card; CTAs baseline-aligned via flex column + `margin-top:auto`; transform reset ≤900px.
+- **FAQ:** plain accordion → card items with brand-border + tinted open state, animated grid-rows expand/collapse (reduced-motion safe), chat-bubble iso art above the heading. Toggle behavior/ARIA unchanged.
+
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0) · shots `../qa/qa27-stories-1440.png`, `qa27-faq-1440.png` (open item captured mid-flow), `qa24-pricing-after-1440.png` (re-shot with art + elevation). Committed + pushed with this note.
+
 ## Addendum round 24 — ring overlap fixed; rounds 1–24 committed + pushed (2026-12-16)
 
 - **Ring overlap (user crop):** the goal ring's center sub-label sat over the arc/pace-marker at 132px. Fixed by enlarging the ring to 142px and removing the in-ring sub-label — the same information already lives in the caption under the ring ("₹18.42L of ₹25L · 10 days left"), so nothing was lost. Re-shot: `../qa/qa10-dashboard-1440.png`.

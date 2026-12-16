@@ -8,7 +8,7 @@ import { Field, LiveDot, LogoMark, Modal, type ToastInput } from './ui';
 import { DashboardMock } from './LandingMock';
 import {
   IsoAnalyticsBlocks, IsoChatBubbles, IsoDeliveryBox, IsoGstSeal,
-  IsoShelf, IsoStarCluster, IsoWallet,
+  IsoProductBox, IsoShelf, IsoStarCluster, IsoWallet,
 } from './illustrations';
 import { inr } from './data';
 
@@ -32,9 +32,9 @@ export default function Landing({ openDemo, toast, onLogin }: { openDemo: () => 
   const scrollToId = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   const plans = [
-    { name: 'Starter', m: 999, blurb: 'For your first store', feats: ['500 orders / month', 'Own storefront', 'GST invoices', 'UPI + COD checkout'] },
-    { name: 'Growth', m: 2499, hot: true, blurb: 'For scaling D2C brands', feats: ['2,000 orders / month', 'Amazon · Flipkart · Meesho sync', 'WhatsApp campaigns', 'Automations + RTO queue', 'Multi-warehouse stock'] },
-    { name: 'Scale', m: 5999, blurb: 'For teams & warehouses', feats: ['Unlimited orders', '3 warehouses', 'API + webhooks', 'Priority support (10–7 IST)'] },
+    { name: 'Starter', m: 999, art: IsoProductBox, blurb: 'For your first store', feats: ['500 orders / month', 'Own storefront', 'GST invoices', 'UPI + COD checkout'] },
+    { name: 'Growth', m: 2499, hot: true, art: IsoDeliveryBox, blurb: 'For scaling D2C brands', feats: ['2,000 orders / month', 'Amazon · Flipkart · Meesho sync', 'WhatsApp campaigns', 'Automations + RTO queue', 'Multi-warehouse stock'] },
+    { name: 'Scale', m: 5999, art: IsoShelf, blurb: 'For teams & warehouses', feats: ['Unlimited orders', '3 warehouses', 'API + webhooks', 'Priority support (10–7 IST)'] },
   ];
   const faqs = [
     ['Does it generate GST invoices automatically?', 'Yes — every order carries HSN, GST split and invoice number. At month-end, download a GSTR-1-ready pack (Excel/CSV) in one click, credit notes included.'],
@@ -205,19 +205,25 @@ export default function Landing({ openDemo, toast, onLogin }: { openDemo: () => 
       <section className="lp-sec reveal">
         <h2 className="lp-h2">Sellers who quit Excel</h2>
         <p className="lp-lead">Demo stories with realistic numbers — your brand’s numbers could look like these.</p>
-        <div className="lp-testis">
-          {[
-            ['RA', 'var(--ch-own)', '“Three Excels, two WhatsApp numbers, one courier portal — that was my Monday. Now I open KartSetu and the 4 PM pickup just happens.”', 'Rohit Agrawal', 'Indore · Personal-care D2C', '1,840 orders/mo · RTO 18% → 11%'],
-            ['MS', 'var(--terra)', '“Month-end GST pack is one click. My CA asked which tool made the sheet — that has never happened before.”', 'Meera Shah', 'Surat · Textiles', '720 orders/mo · CA-ready exports'],
-            ['AP', 'var(--ch-flp)', '“COD confirmation on WhatsApp removed most fake orders. Returns stopped eating the Diwali margin.”', 'Arjun Patel', 'Ahmedabad · Fashion accessories', '310 orders/mo · ₹42k RTO saved (Diwali)'],
-          ].map(([ini, c, q, n, w, m]) => (
-            <div className="lp-testi" key={n}>
-              <span style={{ color: 'var(--lp-amber)', display: 'flex' }} role="img" aria-label="5 out of 5 stars">{[0, 1, 2, 3, 4].map(i => <Star key={i} size={14} fill="currentColor" strokeWidth={0} />)}</span>
-              <p>{q}</p>
-              <div className="lp-who"><span className="ini" style={{ background: c }}>{ini}</span><span><b className="small">{n}</b><div className="caption">{w}</div></span></div>
-              <div className="caption num" style={{ marginTop: 12, fontWeight: 700, color: 'var(--lp-brand-d)' }}>{m}</div>
+        <div className="lp-testis2">
+          <figure className="lp-testi-feature">
+            <span style={{ color: 'var(--amber)', display: 'flex' }} role="img" aria-label="5 out of 5 stars">{[0, 1, 2, 3, 4].map(i => <Star key={i} size={16} fill="currentColor" strokeWidth={0} />)}</span>
+            <blockquote>“Three Excels, two WhatsApp numbers, one courier portal — that was my Monday. Now I open KartSetu and the 4 PM pickup just happens.”</blockquote>
+            <div className="lp-testi-metric"><b className="num">18% → 11%</b><span>RTO rate · 1,840 orders/mo</span></div>
+            <figcaption className="lp-who"><span className="ini" style={{ background: 'var(--ch-own)' }}>RA</span><span><b className="small">Rohit Agrawal</b><div className="caption">Indore · Personal-care D2C</div></span></figcaption>
+          </figure>
+          <div className="lp-testi-stack">
+            <div className="lp-testi-mini">
+              <span style={{ color: 'var(--lp-amber)', display: 'flex' }} role="img" aria-label="5 out of 5 stars">{[0, 1, 2, 3, 4].map(i => <Star key={i} size={13} fill="currentColor" strokeWidth={0} />)}</span>
+              <p>“Month-end GST pack is one click. My CA asked which tool made the sheet — that has never happened before.”</p>
+              <div className="lp-who"><span className="ini" style={{ background: 'var(--terra)' }}>MS</span><span><b className="small">Meera Shah</b><div className="caption">Surat · Textiles</div></span><span className="caption num" style={{ marginLeft: 'auto', fontWeight: 700, color: 'var(--lp-brand-d)' }}>720 orders/mo</span></div>
             </div>
-          ))}
+            <div className="lp-testi-mini">
+              <span style={{ color: 'var(--lp-amber)', display: 'flex' }} role="img" aria-label="5 out of 5 stars">{[0, 1, 2, 3, 4].map(i => <Star key={i} size={13} fill="currentColor" strokeWidth={0} />)}</span>
+              <p>“COD confirmation on WhatsApp removed most fake orders. Returns stopped eating the Diwali margin.”</p>
+              <div className="lp-who"><span className="ini" style={{ background: 'var(--ch-flp)' }}>AP</span><span><b className="small">Arjun Patel</b><div className="caption">Ahmedabad · Fashion accessories</div></span><span className="caption num" style={{ marginLeft: 'auto', fontWeight: 700, color: 'var(--lp-brand-d)' }}>₹42k RTO saved</span></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -229,16 +235,20 @@ export default function Landing({ openDemo, toast, onLogin }: { openDemo: () => 
           <button className={annual ? 'on' : ''} onClick={() => setAnnual(true)} aria-pressed={annual}>Annual <span className="lp-save-tag">−20%</span></button>
         </div>
         <div className="lp-prices">
-          {plans.map(p => (
-            <div className={`lp-price ${p.hot ? 'hot' : ''}`} key={p.name}>
-              {p.hot && <span className="lp-badge">Most popular</span>}
-              <div className="bold" style={{ fontSize: 17 }}>{p.name}</div>
-              <div className="caption" style={{ marginTop: 3 }}>{p.blurb}</div>
-              <div className="amt num">₹{Math.round(p.m * (annual ? 0.8 : 1)).toLocaleString('en-IN')}<span className="caption" style={{ fontSize: 14, fontWeight: 600 }}>/mo{annual ? ' · billed annually' : ''}</span></div>
-              <ul>{p.feats.map(f => <li key={f}><Check size={16} color="var(--lp-brand)" style={{ flex: 'none', marginTop: 2 }} />{f}</li>)}</ul>
-              <button className={`lp-btn ${p.hot ? 'lp-btn-p' : 'lp-btn-w'}`} style={{ width: '100%' }} onClick={openDemo}>Start free demo</button>
-            </div>
-          ))}
+          {plans.map(p => {
+            const Art = p.art;
+            return (
+              <div className={`lp-price ${p.hot ? 'hot' : ''}`} key={p.name}>
+                {p.hot && <span className="lp-badge">Most popular</span>}
+                <span className="lp-price-art" aria-hidden="true"><Art size={38} /></span>
+                <div className="bold" style={{ fontSize: 17 }}>{p.name}</div>
+                <div className="caption" style={{ marginTop: 3 }}>{p.blurb}</div>
+                <div className="amt num">₹{Math.round(p.m * (annual ? 0.8 : 1)).toLocaleString('en-IN')}<span className="caption" style={{ fontSize: 14, fontWeight: 600 }}>/mo{annual ? ' · billed annually' : ''}</span></div>
+                <ul>{p.feats.map(f => <li key={f}><Check size={16} color="var(--lp-brand)" style={{ flex: 'none', marginTop: 2 }} />{f}</li>)}</ul>
+                <button className={`lp-btn ${p.hot ? 'lp-btn-p' : 'lp-btn-w'}`} style={{ width: '100%' }} onClick={openDemo}>Start free demo</button>
+              </div>
+            );
+          })}
         </div>
         <p className="caption" style={{ marginTop: 16 }}>UPI · Cards · Netbanking accepted · Cancel anytime and export everything</p>
       </section>
@@ -246,15 +256,16 @@ export default function Landing({ openDemo, toast, onLogin }: { openDemo: () => 
       <section className="lp-sec reveal" id="faq">
         <div className="lp-faq">
           <div>
+            <span aria-hidden="true" style={{ display: 'block', marginBottom: 16 }}><IsoChatBubbles size={52} /></span>
             <h2 className="lp-h2" style={{ textAlign: 'left' }}>Questions,<br />answered straight.</h2>
             <p className="lp-lead" style={{ textAlign: 'left', margin: '0 0 20px' }}>Support 10 AM–7 PM IST, in English and हिंदी. Median first reply in this demo: 14 minutes.</p>
             <button className="lp-btn lp-btn-w" onClick={() => { setDemoModal(true); setFormErr(''); }}><MessageCircle size={16} /> Talk to us</button>
           </div>
           <div>
             {faqs.map(([q, a], i) => (
-              <div className="lp-faqitem" key={q}>
+              <div className={`lp-faqitem${faq === i ? ' open' : ''}`} key={q}>
                 <button aria-expanded={faq === i} onClick={() => setFaq(faq === i ? -1 : i)}>{q}<ChevronDown size={18} className={faq === i ? 'open' : ''} /></button>
-                {faq === i && <p style={{ margin: 0, padding: '0 20px 18px', color: 'var(--lp-mut)' }}>{a}</p>}
+                <div className={`lp-faq-a${faq === i ? ' open' : ''}`}><div className="lp-faq-a-in"><p style={{ margin: 0, padding: '0 20px 18px', color: 'var(--lp-mut)' }}>{a}</p></div></div>
               </div>
             ))}
           </div>
