@@ -613,3 +613,16 @@ Fix:
 - **Dips card inner replaced:** bar chart deleted; now three annotation rows matching the copy word-for-word — "Tue 9 · −38% · vs prev Tue · 2 SKUs hit zero" [Stockout pill], "Diwali week · +64% · vs prev week · festival demand" [Festival], "Wed · ROAS 4.2× → 2.8× · vs last Wed · creative since Nov" [Ad fatigue]. Every number carries definition + comparison period, as the card promises. Card remains a real button into the demo.
 
 Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0) · shots `../qa/qa33-hero-after-1440.png`, `qa33-hero-after-390.png`, `qa33-dips-after-1440.png` (viewed). Committed + pushed with this note.
+
+## Addendum round 34 — hero + stats band deleted and recreated from references (2026-12-16)
+
+User pasted the whole hero/stats section calling it AI-slop/generic: delete this section and recreate all of it, using the skills above and the reference images.
+
+References viewed (`references/`): ramp.png (left headline, product below, bottom hairline live-counter strip), linear.png (dark left headline, flat product panel bleeding off-edge, no decorative chips), shopify.png (oversized restrained left-aligned headline, single dominant visual). Before-shots `../qa/qa33-hero-after-1440.png` + `qa34-stats-before-1440.png`.
+
+Deleted: old `.lp-hero` JSX + CSS (tilted mock, floating order/GST chips, avatar stack + star row, centered logos), standalone `.lp-stats` navy band + its media rule, `AV`/`inr` now-unused code. Recreated as `.lp-hero2`:
+- Left copy column (headline/sub/CTAs unchanged handlers) with a quiet single-line trust row (status dot + "4.8/5 from 2,400+ brands · No card required · Sample data") — no avatars, no stars.
+- Flat DashboardMock bleeding to the right edge (tilt + hover-flatten deleted, square right corners on desktop, full radius when stacked ≤1100px).
+- Integrations row full-width, then the four demo metrics as an integrated bottom hairline strip inside the hero (Ramp counter pattern) — same numbers/labels, 2×2 on mobile.
+
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0) · shots `../qa/qa34-hero-after-1440.png`, `qa34-hero-final-390.png` (viewed; mobile trust-dot wrap fixed), chipCount 0, metrics text verified in DOM. Committed + pushed with this note.

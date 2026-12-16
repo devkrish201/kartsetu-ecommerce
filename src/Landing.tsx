@@ -10,14 +10,6 @@ import {
   IsoAnalyticsBlocks, IsoChatBubbles, IsoDeliveryBox, IsoGstSeal,
   IsoChannels, IsoProductBox, IsoShelf, IsoStarCluster, IsoWallet,
 } from './illustrations';
-import { inr } from './data';
-
-const AV: [string, string][] = [
-  ['RA', 'var(--ch-own)'],
-  ['MS', 'var(--terra)'],
-  ['AP', 'var(--ch-flp)'],
-  ['SK', 'var(--warn)'],
-];
 
 export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme }: { openDemo: () => void; toast: (t: ToastInput) => void; onLogin?: () => void; dark?: boolean; onToggleTheme?: () => void }) {
   const [annual, setAnnual] = useState(false);
@@ -81,41 +73,28 @@ export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme 
       </nav>
 
       <main>
-      <header className="lp-hero">
-        <div className="lp-hero-copy">
-        <h1 className="lp-h1">Sell on every channel.<br />Run it from <span className="em">one place.</span></h1>
-        <p className="lp-sub">One calm dashboard for orders, GST, payouts and WhatsApp — for your own store, Amazon, Flipkart and Meesho.</p>
-        <div className="row" style={{ justifyContent: 'flex-start', flexWrap: 'wrap', alignItems: 'center' }}>
-          <button className="lp-btn lp-btn-p" style={{ height: 50, padding: '0 26px', fontSize: 15.5 }} onClick={openDemo}><Play size={16} /> Open the live demo</button>
-          <button className="lp-navbtn" style={{ height: 50, fontSize: 15.5, display: 'inline-flex', alignItems: 'center', gap: 6 }} onClick={() => { setDemoModal(true); setFormErr(''); }}>Book a demo <ArrowRight size={16} className="arrow-shift" /></button>
-        </div>
-        <div className="lp-trust">
-          <span className="lp-avatars" aria-hidden>{AV.map(([i, c]) => <span key={i} style={{ background: c }}>{i}</span>)}</span>
-          <span style={{ color: 'var(--lp-amber)', display: 'flex' }} role="img" aria-label="4.8 out of 5 stars">{[0, 1, 2, 3, 4].map(i => <Star key={i} size={14} fill="currentColor" strokeWidth={0} />)}</span>
-          <span><b style={{ color: '#fff' }}>4.8/5</b> from 2,400+ brands · No card required · Sample data</span>
-        </div>
-        </div>
-        <div className="lp-mockwrap">
-          <div className="lp-chip hide-m" style={{ right: 10, top: -18, display: 'flex', gap: 11, alignItems: 'center' }}>
-            <span className="lp-chip-ic" style={{ background: 'var(--success)' }}><Check size={16} strokeWidth={2.5} /></span>
-            <span>Order #10482 · Paid via UPI<div className="caption" style={{ fontWeight: 600 }}>Priya · Kochi · {inr(1597)}</div></span>
+      <header className="lp-hero2">
+        <div className="lp-hero2-copy">
+          <h1 className="lp-h1">Sell on every channel.<br />Run it from <span className="em">one place.</span></h1>
+          <p className="lp-sub">One calm dashboard for orders, GST, payouts and WhatsApp — for your own store, Amazon, Flipkart and Meesho.</p>
+          <div className="row" style={{ flexWrap: 'wrap', alignItems: 'center' }}>
+            <button className="lp-btn lp-btn-p" style={{ height: 50, padding: '0 26px', fontSize: 15.5 }} onClick={openDemo}><Play size={16} /> Open the live demo</button>
+            <button className="lp-navbtn" style={{ height: 50, fontSize: 15.5, display: 'inline-flex', alignItems: 'center', gap: 6 }} onClick={() => { setDemoModal(true); setFormErr(''); }}>Book a demo <ArrowRight size={16} className="arrow-shift" /></button>
           </div>
-          <div className="lp-chip hide-m" style={{ left: 10, bottom: -18, animationDelay: '.3s', display: 'flex', gap: 11, alignItems: 'center' }}>
-            <span className="lp-chip-ic" style={{ background: 'var(--accent)' }}><FileText size={16} /></span>
-            <span>GST pack ready<div className="caption" style={{ fontWeight: 600 }}>214 invoices · January</div></span>
-          </div>
+          <p className="lp-hero2-trust"><span className="lp-hero2-dot" aria-hidden="true" /> <span style={{ flex: 1 }}><b style={{ color: '#fff' }}>4.8/5</b> from 2,400+ brands · No card required · Sample data</span></p>
+        </div>
+        <div className="lp-hero2-mock">
           <DashboardMock />
         </div>
-        <div className="lp-logos" role="group" aria-label="Integrations">
+        <div className="lp-hero2-logos" role="group" aria-label="Integrations">
           <span>Razorpay</span><span>Delhivery</span><span>Amazon</span><span>Flipkart</span><span>Meesho</span><span>WhatsApp Business</span><span>Tally</span>
         </div>
+        <div className="lp-hero2-metrics" role="group" aria-label="Demo metrics">
+          {[['₹18.4L', 'Net revenue · Jan (demo)'], ['214', 'GST invoices ready'], ['6.8%', 'RTO rate tracked daily'], ['4.2×', 'Blended ad ROAS']].map(([n, l]) => (
+            <div className="lp-metric" key={l}><div className="lp-metric-n num">{n}</div><div className="lp-metric-l">{l}</div></div>
+          ))}
+        </div>
       </header>
-
-      <div className="lp-stats reveal" role="group" aria-label="Demo metrics">
-        {[['₹18.4L', 'Net revenue · Jan (demo)'], ['214', 'GST invoices ready'], ['6.8%', 'RTO rate tracked daily'], ['4.2×', 'Blended ad ROAS']].map(([n, l]) => (
-          <div key={l}><div className="n num">{n}</div><div className="l">{l}</div></div>
-        ))}
-      </div>
 
       <section className="lp-sec reveal" id="how">
         <h2 className="lp-h2">Live in an afternoon</h2>
