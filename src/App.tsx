@@ -135,8 +135,8 @@ export default function App() {
   const dismiss = (id: number) => setToasts(ts => ts.filter(x => x.id !== id));
 
   useEffect(() => {
-    document.documentElement.dataset.theme = dark && view === 'app' ? 'dark' : '';
-    document.documentElement.dataset.palette = view === 'app' && colorTheme !== 'midnight' ? colorTheme : '';
+    document.documentElement.dataset.theme = dark ? 'dark' : '';
+    document.documentElement.dataset.palette = colorTheme !== 'midnight' ? colorTheme : '';
   }, [dark, colorTheme, view]);
   useEffect(() => {
     const f = (e: KeyboardEvent) => {
@@ -205,7 +205,7 @@ export default function App() {
   if (view === 'landing') {
     return (
       <toastCtx.Provider value={toast}>
-        <Landing openDemo={() => { setView('app'); setPage('overview'); }} onLogin={() => setView('login')} toast={toast} />
+        <Landing openDemo={() => { setView('app'); setPage('overview'); }} onLogin={() => setView('login')} toast={toast} dark={dark} onToggleTheme={() => { setDark(d => !d); toast({ title: dark ? 'Light theme' : 'Dark theme', body: 'Preference saved for this demo.' }); }} />
         <Toasts toasts={toasts} dismiss={dismiss} />
       </toastCtx.Provider>
     );

@@ -1,7 +1,7 @@
 import { useState, type ComponentType } from 'react';
 import {
   ArrowRight, Check, ChevronDown, FileText, Instagram,
-  Linkedin, MessageCircle, Play, Star, Twitter, Youtube,
+  Linkedin, MessageCircle, Moon, Play, Star, Sun, Truck, Twitter, Youtube,
   type IconProps,
 } from './icons';
 import { Field, LiveDot, LogoMark, Modal, type ToastInput } from './ui';
@@ -19,7 +19,7 @@ const AV: [string, string][] = [
   ['SK', 'var(--warn)'],
 ];
 
-export default function Landing({ openDemo, toast, onLogin }: { openDemo: () => void; toast: (t: ToastInput) => void; onLogin?: () => void }) {
+export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme }: { openDemo: () => void; toast: (t: ToastInput) => void; onLogin?: () => void; dark?: boolean; onToggleTheme?: () => void }) {
   const [annual, setAnnual] = useState(false);
   const [faq, setFaq] = useState(0);
   const [demoModal, setDemoModal] = useState(false);
@@ -70,6 +70,11 @@ export default function Landing({ openDemo, toast, onLogin }: { openDemo: () => 
           <button type="button" className="lp-navbtn" onClick={() => toast({ title: 'PropSetu (Project 2)', body: 'Real-estate CRM demo is our companion build in SetuSuite.' })}>PropSetu</button>
         </span>
         <span style={{ marginLeft: 'auto', display: 'flex', gap: 8, alignItems: 'center' }}>
+          {onToggleTheme && (
+            <button type="button" className="lp-themebtn" aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} title={dark ? 'Light theme' : 'Dark theme'} onClick={onToggleTheme}>
+              {dark ? <Sun size={17} /> : <Moon size={17} />}
+            </button>
+          )}
           <button className="btn btn-ghost" onClick={() => (onLogin ? onLogin() : openDemo())}>Log in</button>
           <button className="lp-btn lp-btn-p" style={{ height: 40, padding: '0 16px' }} onClick={() => { setDemoModal(true); setFormErr(''); }}>Book a demo</button>
         </span>
@@ -279,13 +284,38 @@ export default function Landing({ openDemo, toast, onLogin }: { openDemo: () => 
 
       <div className="lp-cta-band reveal">
         <div className="lp-cta">
-          <h2 style={{ fontSize: 'clamp(26px,3.6vw,40px)', fontWeight: 800, letterSpacing: '-.02em', margin: '0 auto 12px', maxWidth: 620, position: 'relative', zIndex: 1 }}>Run your store like the big brands do.</h2>
-          <p style={{ color: 'var(--lp-navy-mut)', maxWidth: 520, margin: '0 auto 26px', position: 'relative', zIndex: 1 }}>Open the demo and test every flow — ship an order, download a GST sheet, send a WhatsApp campaign. Sample data, everything clicks.</p>
-          <div className="row" style={{ justifyContent: 'center', position: 'relative', zIndex: 1, flexWrap: 'wrap' }}>
-            <button className="lp-btn lp-btn-amber" style={{ height: 50, padding: '0 26px' }} onClick={openDemo}><Play size={16} /> Open the live demo</button>
-            <button className="lp-btn lp-btn-outline-dark" style={{ height: 50, padding: '0 26px' }} onClick={() => { setDemoModal(true); setFormErr(''); }}>Book a demo</button>
+          <div className="lp-cta-grid">
+            <div className="lp-cta-copy">
+              <h2>Run your store like the <span style={{ color: 'var(--amber-bright)' }}>big brands</span> do.</h2>
+              <p>Open the demo and test every flow — ship an order, download a GST sheet, send a WhatsApp campaign. Sample data, everything clicks.</p>
+              <div className="row" style={{ flexWrap: 'wrap' }}>
+                <button className="lp-btn lp-btn-amber" style={{ height: 50, padding: '0 26px' }} onClick={openDemo}><Play size={16} /> Open the live demo</button>
+                <button className="lp-btn lp-btn-outline-dark" style={{ height: 50, padding: '0 26px' }} onClick={() => { setDemoModal(true); setFormErr(''); }}>Book a demo</button>
+              </div>
+              <ul className="lp-cta-checks">
+                <li><Check size={14} strokeWidth={2.5} /> No card required</li>
+                <li><Check size={14} strokeWidth={2.5} /> Demo data only</li>
+                <li><Check size={14} strokeWidth={2.5} /> Cancel anytime</li>
+              </ul>
+            </div>
+            <div className="lp-flow-list" aria-label="Flows you can test in the demo">
+              <button type="button" className="lp-flow" onClick={openDemo}>
+                <span className="lp-flow-ic" style={{ background: 'var(--amber)', color: 'var(--ink-on-amber)' }}><Truck size={18} /></span>
+                <span className="lp-flow-tx"><b>Ship an order</b><span>Label, 4 PM pickup, GST invoice included</span></span>
+                <ArrowRight size={16} className="arrow-shift" />
+              </button>
+              <button type="button" className="lp-flow" onClick={openDemo}>
+                <span className="lp-flow-ic" style={{ background: 'var(--success)' }}><FileText size={18} /></span>
+                <span className="lp-flow-tx"><b>Download a GST sheet</b><span>GSTR-1-ready pack in one click</span></span>
+                <ArrowRight size={16} className="arrow-shift" />
+              </button>
+              <button type="button" className="lp-flow" onClick={openDemo}>
+                <span className="lp-flow-ic" style={{ background: 'var(--terra)' }}><MessageCircle size={18} /></span>
+                <span className="lp-flow-tx"><b>Send a WhatsApp campaign</b><span>Approved templates, COD confirmation built in</span></span>
+                <ArrowRight size={16} className="arrow-shift" />
+              </button>
+            </div>
           </div>
-          <div className="caption" style={{ color: 'var(--lp-navy-mut)', marginTop: 16, position: 'relative', zIndex: 1 }}>No card required · Demo data only · Cancel anytime</div>
         </div>
       </div>
 

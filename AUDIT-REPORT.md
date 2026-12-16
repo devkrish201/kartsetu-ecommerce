@@ -588,3 +588,16 @@ Before-shots at 1440/1024/768/390 (`../qa/qa31-steps-*.png`, Python Playwright) 
 Fix (content unchanged): steps are now connected journey cards — tinted surface + border + radius 16, per-step bespoke iso art (IsoChannels / IsoProductBox / IsoDeliveryBox at 46px), colored number badges (emerald/amber/terracotta) pinned top-right overlapping card edge with ground ring, dashed connector retained on desktop between cards. Verified at 1440 (3-col + connector), 1024 (3-col), 768 (stacked, badges/art intact), 390 (stacked, 0px overflow, consoleErrors []) — screenshots viewed.
 
 Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0). Committed + pushed with this note.
+
+## Addendum round 32 — final CTA rebuilt + header theme button (2026-12-16)
+
+User directive: fix the "Run your store like the big brands do" area again using ThemeForest/Dribbble-grade design, and give the header a theme button.
+
+Before-shots (`../qa/qa32-*-before-*.png`, Python Playwright): plain centered navy panel, large void, no proof of the flows it names; header had no theme control. Research (Dribbble 2026 dark SaaS + ThemeForest suites): dark panel, oversized type, product/flow proof beside the CTA, one carried accent.
+
+Fix:
+- **CTA recreated** (`src/Landing.tsx` block deleted + rebuilt, `src/index.css` `.lp-cta*` replaced): asymmetric dot-grid navy panel — left copy (amber "big brands", dual CTA, checks row preserving "No card required · Demo data only · Cancel anytime"), right three clickable flow rows (Ship an order / Download a GST sheet / Send a WhatsApp campaign) with icon tiles; every row is a real button into the demo (click-verified: `.app` mounts). Stacks ≤900px.
+- **Header theme button:** Moon/Sun icon button in `.lp-nav` wired to the existing App dark state (`dark`/`onToggleTheme` props; App effect now applies `data-theme`/`data-palette` on landing too). Landing dark is real: `[data-theme="dark"] .land2` token flip + surface overrides (nav/cards/FAQ/toggle/footer/themebtn, dark-text on bright brand buttons, contrast-fixed active pricing pill). Mobile nav compacted ≤640/≤480px (brand/button overlap measured 135px vs 129px and fixed to 135px vs 139px at 390).
+- Note: stale Vite dev CSS (pre-round-21 server) initially served the old CTA; restarted dev server, computed styles re-verified (`grid 554px/410px`, flow `rgba(255,255,255,.06)`).
+
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0) · shots `../qa/qa32-cta-after2-1440.png`, `qa32-cta-final-390.png`, `qa32-landing-dark-1440.png`, `qa32-landing-dark-pricing-1440.png` (viewed); theme click toggles dataset dark->light, flow row opens app, consoleErrors []. Committed + pushed with this note.
