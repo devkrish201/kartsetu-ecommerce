@@ -1,6 +1,8 @@
+import { useEffect, useRef, useState, type ComponentType } from 'react';
 import {
   ArrowUpRight, Calendar, Check, ChevronRight, Clock, Download, IndianRupee,
-  Package, Plus, ShieldCheck, ShoppingBag, Truck, Users, Wallet,
+  MessageCircle, Package, Plus, ShieldCheck, ShoppingBag, Truck, Users, Wallet,
+  type IconProps,
 } from './icons';
 import { inr, type Order, type Product } from './data';
 import { Delta, LiveDot, SkeletonRows, StatusPill } from './ui';
@@ -32,6 +34,32 @@ export function DashboardPage({ rangeCompare, heroVal, supportKpis, chart, refre
   onSchedule: () => void;
 }) {
   const rtoCount = orders.filter(o => o.status === 'Returned').length;
+  const topProducts = [...products].sort((a, b) => b.revenue - a.revenue).filter(p => p.revenue > 0).slice(0, 4);
+  const topMax = topProducts[0]?.revenue ?? 1;
+  // Live activity stream: demo events append on a timer (newest first), capped.
+  const [extraFeed, setExtraFeed] = useState<FeedItem[]>([]);
+  const liveIdx = useRef(0);
+  const liveFeed = [...extraFeed, ...feed].slice(0, 8);
+  useEffect(() => {
+    const pool: FeedItem[] = [
+      { id: 901, time: 'Just now', label: 'COD confirmed on WhatsApp', sub: 'Indore · ₹1,199' },
+      { id: 902, time: 'Just now', label: 'Order paid via UPI', sub: '₹649 · #10485' },
+      { id: 903, time: 'Just now', label: 'Label printed · Delhivery', sub: 'AWB 771209412' },
+    ];
+    const t = setInterval(() => {
+      if (liveIdx.current >= pool.length) { clearInterval(t); return; }
+      const item = pool[liveIdx.current];
+      liveIdx.current += 1;
+      setExtraFeed(prev => [item, ...prev].slice(0, 3));
+    }, 14000);
+    return () => clearInterval(t);
+  }, []);
+  const feedMeta = (label: string): { Icon: ComponentType<IconProps>; bg: string; fg: string } =>
+    label.includes('Label') || label.includes('picked') ? { Icon: Truck, bg: 'var(--info-bg)', fg: 'var(--info)' }
+      : label.includes('Payout') || label.includes('Refund') ? { Icon: Wallet, bg: 'var(--violet-bg)', fg: 'var(--violet)' }
+        : label.includes('Stock') ? { Icon: Package, bg: 'var(--warn-bg)', fg: 'var(--warn)' }
+          : label.includes('COD') || label.includes('Campaign') ? { Icon: MessageCircle, bg: 'var(--success-bg)', fg: 'var(--success)' }
+            : { Icon: Check, bg: 'var(--success-bg)', fg: 'var(--success)' };
   return (
     <>
       <div className="page-head">
@@ -155,15 +183,18 @@ export function DashboardPage({ rangeCompare, heroVal, supportKpis, chart, refre
               <thead><tr><th><span className="th-lbl"><ShoppingBag size={14} /> Order</span></th><th><span className="th-lbl"><Users size={14} /> Customer</span></th><th><span className="th-lbl"><Wallet size={14} /> Payment</span></th><th><span className="th-lbl"><IndianRupee size={14} /> Amount</span></th><th><span className="th-lbl"><ShieldCheck size={14} /> Status</span></th><th style={{ position: 'relative' }}><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {orders.slice(0, 6).map(o => (
-                  <tr key={o.id} className="clickable" tabIndex={0} onClick={() => onOpenOrder(o.id)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpenOrder(o.id); } }}>
-                    <td className="bold">{o.id}<div className="caption">{o.date}</div></td>
+                  <tr key={o.id} className="clickable dash-ord-row" tabIndex={0} onClick={() => onOpenOrder(o.id)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpenOrder(o.id); } }}>
+                    <td><div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <span className="dash-ord-tile" aria-hidden="true">{o.customer.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase()}</span>
+                      <span><div className="bold">{o.id}</div><div className="caption">{o.date}</div></span>
+                    </div></td>
                     <td><div className="bold small">{o.customer}</div><div className="caption">{o.city} · {o.items.length} item{o.items.length > 1 ? 's' : ''}</div></td>
                     <td>{o.payment === 'COD'
                       ? <span className="pill" style={{ background: 'var(--warn-bg)', color: 'var(--warn)', borderColor: 'color-mix(in srgb,var(--warn) 35%,transparent)' }}><Clock size={14} /> COD {inr(o.total)}</span>
-                      : <span className="small row" style={{ gap: 4 }}><Check size={14} color="var(--success)" /> {o.payment}</span>}</td>
+                      : <span className="pill" style={{ background: 'var(--success-bg)', color: 'var(--success)' }}><Check size={14} strokeWidth={2.5} /> {o.payment}</span>}</td>
                     <td className="num bold">{inr(o.total)}</td>
-                    <td><StatusPill status={o.status} /></td>
-                    <td className="muted"><ChevronRight size={16} /></td>
+                    <td>{o.status === 'New' && <span className="dash-new-dot" aria-hidden="true" />}<StatusPill status={o.status} /></td>
+                    <td className="muted"><ChevronRight size={16} className="dash-row-arrow" /></td>
                   </tr>
                 ))}
               </tbody>
@@ -172,12 +203,14 @@ export function DashboardPage({ rangeCompare, heroVal, supportKpis, chart, refre
         </TableShell>
         <section className="region" style={{ marginBottom: 0, paddingTop: 18 }}>
           <div className="region-head" style={{ marginBottom: 8 }}><h2>Top products</h2><button className="btn btn-ghost btn-sm" onClick={() => onNavigate('products')}>All <ChevronRight size={14} className="arrow-shift" /></button></div>
-          {[...products].sort((a, b) => b.revenue - a.revenue).filter(p => p.revenue > 0).slice(0, 4).map(p => (
-            <div className="alert-row" key={p.id}>
+          {topProducts.map((p, i) => (
+            <div className="dash-prod" key={p.id} role="button" tabIndex={0} onClick={() => onNavigate('products')} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onNavigate('products'); } }}>
+              <span className="dash-rank num" aria-hidden="true" style={i < 3 ? { color: 'var(--brand)' } : undefined}>{String(i + 1).padStart(2, '0')}</span>
               <ProductArt sku={p.sku} name={p.name} />
               <div style={{ flex: 1, minWidth: 0 }}>
                 <b className="small">{p.name}</b>
-                <div className="caption num">{p.units} units · {inr(p.revenue)}</div>
+                <div className="caption num">{p.units} units</div>
+                <div className="dash-share" aria-hidden="true"><span style={{ width: `${Math.round(p.revenue / topMax * 100)}%`, animationDelay: `${i * 90}ms` }} /></div>
               </div>
               <b className="num small">{inr(p.revenue)}</b>
             </div>
@@ -191,11 +224,20 @@ export function DashboardPage({ rangeCompare, heroVal, supportKpis, chart, refre
             <div className="row" style={{ gap: 8 }}><LiveDot /><h2>Today so far</h2></div>
             <div className="caption">Live store activity stream (demo events)</div>
           </div>
+          <span className="caption num">{liveFeed.length} events today</span>
         </div>
-        <div className="timeline" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', columnGap: 24 }}>
-          {feed.map((f, i) => (
-            <div className={`tl-item${i === 0 ? ' feed-new' : ''}`} key={f.id}><div className="caption num">{f.time}</div><div className="bold small">{f.label}</div><div className="caption">{f.sub}</div></div>
-          ))}
+        <div className="timeline dash-feed">
+          {liveFeed.map((f, i) => {
+            const meta = feedMeta(f.label);
+            const FIcon = meta.Icon;
+            return (
+              <div className={`tl-item dash-feed-item${i === 0 ? ' feed-new' : ''}`} key={f.id} style={{ animationDelay: `${i * 70}ms` }}>
+                <span className="dash-feed-time caption num">{f.time}</span>
+                <span className="dash-feed-ic" style={{ background: meta.bg, color: meta.fg }} aria-hidden="true"><FIcon size={15} /></span>
+                <span className="dash-feed-tx"><b className="small">{f.label}</b><span className="caption">{f.sub}</span></span>
+              </div>
+            );
+          })}
         </div>
       </section>
     </>

@@ -660,3 +660,16 @@ Measured with element screenshots: original grid 1016px tall → round 35 grew i
 Result: grid 1059px vs original 1016px (+43px across three rows, down from +245px); screenshot `../qa/qa35-bento-v4-1440.png` viewed vs before.
 
 Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0). Committed + pushed with this note.
+
+## Addendum round 37 — dashboard Recent orders / Top products / Today so far rebuilt interactive (2026-12-16)
+
+User directive: rebuild these three dashboard areas using Figma design, interactive, 3D animation/graphic; use/download the Figma plugin if not installed.
+
+Figma check: searched the Code Mode tool catalog for "figma" — no Figma MCP/tool available in this environment (nothing installed to download from; not installing untrusted plugins). Built instead to Figma-grade tokens/motion with the loaded design skills (impeccable + ui-ux-pro-max patterns), verified in-browser.
+
+Deleted the three old blocks in `src/DashboardPage.tsx` and recreated (`src/DashboardPage.css` motion layer added):
+- **Recent orders:** customer-initials tiles per row, unified payment pills (UPI/Card success chip, COD amber chip), pulsing dot on New orders, chevron that slides on row hover; click/keyboard → order drawer preserved (probe-verified: Order #10482 drawer opens).
+- **Top products:** ranked rows with ghost numerals (01–03 brand-colored), ProductArt, revenue shown once (duplicate removed), animated revenue-share bar (real proportion of #1, staggered scaleX on mount), hover slide + focus ring, click/Enter → Products page.
+- **Today so far:** vertical timeline with time gutter, rail nodes and per-event icon tiles (Truck/Wallet/Package/MessageCircle/Check by event type), staggered enter animation, and a genuinely live append timer (new demo event every 14s, capped, newest on top with pop). Probe-verified in browser: 5 → 6 events after 16s, newest "Just now · COD confirmed on WhatsApp". All animations disabled under prefers-reduced-motion.
+
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. dashboard, overflow 0) · shots `../qa/qa37-dash-before-1440.png`, `qa37-dash-after-1440.png`, `qa37-today-after-1440.png`, `qa37-today-live-1440.png` (viewed). Committed + pushed with this note.
