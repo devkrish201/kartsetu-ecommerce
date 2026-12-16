@@ -40,7 +40,7 @@ export function DashboardMock() {
         <span className="hide-m" style={{ width: 52 }} />
       </div>
       <div style={{ display: 'flex' }}>
-        <div className="hide-m" aria-hidden="true" style={{ width: 168, flex: 'none', background: 'var(--sidebar)', color: 'var(--sidebar-ink-2)', padding: '16px 12px', display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <div className="hide-m lp-mock-side" aria-hidden="true" style={{ width: 168, flex: 'none', background: 'var(--sidebar)', color: 'var(--sidebar-ink-2)', padding: '16px 12px', display: 'flex', flexDirection: 'column', gap: 2 }}>
           <div style={{ color: '#fff', fontWeight: 800, fontSize: 13.5, padding: '2px 8px 12px', display: 'flex', gap: 8, alignItems: 'center' }}>
             <span style={{ width: 22, height: 22, borderRadius: 6, background: 'var(--sidebar-card)', border: '1px solid var(--sidebar-border)', display: 'grid', placeItems: 'center' }} aria-hidden>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" strokeWidth="2" strokeLinecap="round"><path d="M3 17c3-6 6-9 9-9s6 3 9 9" /><path d="M6 17c2-3.6 4-5.4 6-5.4s4 1.8 6 5.4" /><path d="M2 20.5h20" strokeDasharray="3 2" /></svg>

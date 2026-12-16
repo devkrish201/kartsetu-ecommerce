@@ -708,3 +708,14 @@ Adapted to KartSetu (Midnight navy kept; no gradient text, no blue/violet gradie
 - Headline/sub/CTAs/trust/metrics strip unchanged in content and handlers.
 
 Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0) · shots `../qa/qa34-hero-aqverin-1440.png`, `qa34-hero-aqverin-390.png`, chip close-up `qa40-chip-closeup.png` (computed opacity 1 after fade-in; viewed). Reference screenshots taken live from the Aqverin demo in the in-app browser. Committed + pushed with this note.
+
+## Addendum round 41 — full Aqverin three-column hero from user screenshot (2026-12-16)
+
+User supplied a full-width screenshot of the Aqverin hero (and re-sent the ThemeForest preview link; opened in a new in-app browser tab — still behind Cloudflare's human-verification checkbox, which was not clicked; tab left focused for the user). The screenshot reveals the complete composition round 40's viewport had cropped: left copy / center product on a platform with floating price card / right AI Concierge panel with guided option rows and chat input.
+
+Rebuilt `.lp-hero2` to the full three-column composition (Midnight navy retained, solid amber accent, no gradient text):
+- Left: status pill, headline, sub, command-search bar, suggestion chips, then CTA row (moved below chips per reference order), trust line.
+- Center: dashboard mock as the "product" — concentric rings behind, platform glow under it, floating order card hanging off its right edge (entrance fade removed after screenshot probes caught it mid-fade; computed opacity verified). Mock sidebar hides in the 1101–1500px three-column range so KPIs fit (₹18,42,350 no longer truncated).
+- Right: "Setu Sahayak" assistant panel (Aqverin AI Concierge adapted): sparkle tile, online dot, four guided flow rows with icon tiles (Ship orders / GST pack / Message buyers / Check payouts — each opens the demo), and a working "What can I help with?" input (submit toasts + opens demo). Panel pins light tokens internally so it stays correct in landing dark mode; command bar pinned likewise.
+
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0) · shots `../qa/qa34-hero-aqv5-1440.png`, `qa34-hero-aqv2-390.png` (viewed; mobile stacks copy → mock → panel). Committed + pushed with this note.

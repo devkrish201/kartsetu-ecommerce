@@ -1,7 +1,7 @@
 import { useState, type ComponentType } from 'react';
 import {
   ArrowRight, Check, ChevronDown, FileText, Instagram,
-  Linkedin, MessageCircle, Moon, Play, Search, Star, Sun, Truck, Twitter, Youtube,
+  Linkedin, MessageCircle, Moon, Play, Search, Sparkles, Star, Sun, Truck, Twitter, Wallet, Youtube,
   type IconProps,
 } from './icons';
 import { Field, LiveDot, LogoMark, Modal, type ToastInput } from './ui';
@@ -19,6 +19,7 @@ export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme 
   const [form, setForm] = useState({ name: '', mobile: '', brand: '', orders: '100–500 / month' });
   const [formErr, setFormErr] = useState('');
   const [heroQ, setHeroQ] = useState('');
+  const [assistQ, setAssistQ] = useState('');
   const [footEmail, setFootEmail] = useState('');
   const [footErr, setFootErr] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -79,10 +80,6 @@ export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme 
           <span className="lp-hero2-badge"><LiveDot /> Seller OS · Live demo</span>
           <h1 className="lp-h1">Sell on every channel.<br />Run it from <span className="em">one place.</span></h1>
           <p className="lp-sub">One calm dashboard for orders, GST, payouts and WhatsApp — for your own store, Amazon, Flipkart and Meesho.</p>
-          <div className="row" style={{ flexWrap: 'wrap', alignItems: 'center' }}>
-            <button className="lp-btn lp-btn-p" style={{ height: 50, padding: '0 26px', fontSize: 15.5 }} onClick={openDemo}><Play size={16} /> Open the live demo</button>
-            <button className="lp-navbtn" style={{ height: 50, fontSize: 15.5, display: 'inline-flex', alignItems: 'center', gap: 6 }} onClick={() => { setDemoModal(true); setFormErr(''); }}>Book a demo <ArrowRight size={16} className="arrow-shift" /></button>
-          </div>
           <form className="lp-cmdbar" onSubmit={e => { e.preventDefault(); if (heroQ.trim()) toast({ title: 'Opening your demo', body: `Searching “${heroQ.trim()}” in sample data…` }); openDemo(); }}>
             <Search size={18} aria-hidden="true" />
             <input aria-label="Search the demo" placeholder="Search orders, GST pack, WhatsApp…" value={heroQ} onChange={e => setHeroQ(e.target.value)} />
@@ -93,14 +90,49 @@ export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme 
               <button key={lab} type="button" className="lp-cmd-chip" onClick={openDemo}><Icon size={14} /> {lab}</button>
             ))}
           </div>
+          <div className="row" style={{ flexWrap: 'wrap', alignItems: 'center', marginTop: 22 }}>
+            <button className="lp-btn lp-btn-p" style={{ height: 50, padding: '0 26px', fontSize: 15.5 }} onClick={openDemo}><Play size={16} /> Open the live demo</button>
+            <button className="lp-navbtn" style={{ height: 50, fontSize: 15.5, display: 'inline-flex', alignItems: 'center', gap: 6 }} onClick={() => { setDemoModal(true); setFormErr(''); }}>Book a demo <ArrowRight size={16} className="arrow-shift" /></button>
+          </div>
           <p className="lp-hero2-trust"><span className="lp-hero2-dot" aria-hidden="true" /> <span style={{ flex: 1 }}><b style={{ color: '#fff' }}>4.8/5</b> from 2,400+ brands · No card required · Sample data</span></p>
         </div>
         <div className="lp-hero2-mock">
+          <span className="lp-hero2-rings" aria-hidden="true" />
+          <span className="lp-hero2-platform" aria-hidden="true" />
           <button type="button" className="lp-hero2-chip" onClick={openDemo}>
             <span className="lp-hero2-chip-ic" aria-hidden="true"><Check size={15} strokeWidth={2.5} /></span>
             <span><b>Order #10482 · UPI Paid</b><span className="caption" style={{ display: 'block' }}>Priya · Kochi · ₹1,597</span></span>
           </button>
           <DashboardMock />
+        </div>
+        <div className="lp-assist">
+          <div className="lp-assist-head">
+            <span className="lp-assist-ic" aria-hidden="true"><Sparkles size={18} /></span>
+            <span>
+              <b style={{ display: 'block', fontSize: 16, color: 'var(--lp-ink)' }}>Setu Sahayak</b>
+              <span className="caption" style={{ display: 'block' }}>Seller assistant · Demo</span>
+            </span>
+            <span className="lp-assist-dot" aria-hidden="true" />
+          </div>
+          <p style={{ margin: '14px 0 0', fontSize: 13.5, lineHeight: 1.55, color: 'var(--lp-ink-2)' }}>One place to ship orders, download GST and message buyers — try a flow:</p>
+          <div className="lp-assist-rows">
+            {([
+              [Truck, 'var(--amber)', 'var(--ink-on-amber)', 'Ship today’s orders', 'Bulk labels · 4 PM pickup'],
+              [FileText, 'var(--success)', '#fff', 'Download GST pack', 'GSTR-1 ready · January'],
+              [MessageCircle, 'var(--terra)', '#fff', 'Message buyers', 'COD confirm · WhatsApp'],
+              [Wallet, 'var(--info)', '#fff', 'Check payouts', '₹4,72,470 · lands Friday'],
+            ] as [ComponentType<IconProps>, string, string, string, string][]).map(([Icon, bg, fg, t, s]) => (
+              <button key={t} type="button" className="lp-assist-row" onClick={openDemo}>
+                <span className="lp-assist-ric" aria-hidden="true" style={{ background: bg, color: fg }}><Icon size={16} /></span>
+                <span style={{ flex: 1, minWidth: 0 }}><b style={{ display: 'block', fontSize: 13.5, color: 'var(--lp-ink)' }}>{t}</b><span className="caption" style={{ display: 'block' }}>{s}</span></span>
+                <ArrowRight size={15} className="arrow-shift" />
+              </button>
+            ))}
+          </div>
+          <form className="lp-assist-form" onSubmit={e => { e.preventDefault(); if (assistQ.trim()) toast({ title: 'Setu Sahayak (demo)', body: `“${assistQ.trim()}” — opening the demo to try it.` }); openDemo(); }}>
+            <input aria-label="Ask Setu Sahayak" placeholder="What can I help with?" value={assistQ} onChange={e => setAssistQ(e.target.value)} />
+            <button type="submit" className="lp-assist-send" aria-label="Ask and open the demo"><ArrowRight size={15} /></button>
+          </form>
         </div>
         <div className="lp-hero2-logos" role="group" aria-label="Integrations">
           <span>Razorpay</span><span>Delhivery</span><span>Amazon</span><span>Flipkart</span><span>Meesho</span><span>WhatsApp Business</span><span>Tally</span>
