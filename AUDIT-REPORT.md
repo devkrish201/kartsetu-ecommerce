@@ -730,3 +730,15 @@ Deleted: `src/LandingMock.tsx` (file removed), all `.lp-mock*`/`.lp-urlbar`/`.lp
 - Logos row + integrated metrics strip retained below.
 
 Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0) · shots `../qa/qa34-hero-nomock-1440.png`, `qa34-hero-nomock-390.png` (viewed — no mock, no blank columns). Committed + pushed with this note.
+
+## Addendum round 43 — poster hero: no boxes, no mock, typographic + receipt (2026-12-16)
+
+User directive: fix all again — it keeps looking AI-generic with the same design/layout/boxes; is there no unique UI? Then: remove everything and create the best hero, 0% AI look, more detailed, no blank space; and remove the dashboard mock completely.
+
+Answering by breaking the template completely (no card grids, no split panels, no boxes): hero recreated as a typographic poster (`.lp-hero4`, old `.lp-hero3` stack/order/quote/work CSS deleted):
+- Oversized headline with inline visual chips embedded in the text flow (ProductArt bottle pill, "₹1,597 · UPI Paid" pill, "214 GST invoices" pill) — solid amber accent, no gradient text.
+- Copy block (sub, CTAs, command bar, suggestion chips, trust) beside a **tilted paper receipt** (zigzag torn edge, tape strip, dashed GSTIN stamp) carrying the reconciled order #10482 detail + barcode — an object, not a card grid; whole receipt is a button into the demo.
+- Vertical ghost lettering on the right edge, logos as a plain text line, an animated marquee ribbon (seller capabilities, amber dots), and metrics as an inline typographic line — no bordered stat boxes.
+- Mobile: headline chips wrap editorially, receipt centers below copy, marquee bleeds edge-to-edge, metrics wrap inline.
+
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0) · shots `../qa/qa34-hero-poster-1440.png`, `qa34-hero-poster-390.png` (viewed). Committed + pushed with this note.
