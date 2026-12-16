@@ -82,9 +82,10 @@ export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme 
 
       <main>
       <header className="lp-hero">
+        <div className="lp-hero-copy">
         <h1 className="lp-h1">Sell on every channel.<br />Run it from <span className="em">one place.</span></h1>
         <p className="lp-sub">One calm dashboard for orders, GST, payouts and WhatsApp — for your own store, Amazon, Flipkart and Meesho.</p>
-        <div className="row" style={{ justifyContent: 'center', flexWrap: 'wrap', alignItems: 'center' }}>
+        <div className="row" style={{ justifyContent: 'flex-start', flexWrap: 'wrap', alignItems: 'center' }}>
           <button className="lp-btn lp-btn-p" style={{ height: 50, padding: '0 26px', fontSize: 15.5 }} onClick={openDemo}><Play size={16} /> Open the live demo</button>
           <button className="lp-navbtn" style={{ height: 50, fontSize: 15.5, display: 'inline-flex', alignItems: 'center', gap: 6 }} onClick={() => { setDemoModal(true); setFormErr(''); }}>Book a demo <ArrowRight size={16} className="arrow-shift" /></button>
         </div>
@@ -93,12 +94,13 @@ export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme 
           <span style={{ color: 'var(--lp-amber)', display: 'flex' }} role="img" aria-label="4.8 out of 5 stars">{[0, 1, 2, 3, 4].map(i => <Star key={i} size={14} fill="currentColor" strokeWidth={0} />)}</span>
           <span><b style={{ color: '#fff' }}>4.8/5</b> from 2,400+ brands · No card required · Sample data</span>
         </div>
+        </div>
         <div className="lp-mockwrap">
-          <div className="lp-chip hide-m" style={{ right: -8, top: -20, display: 'flex', gap: 11, alignItems: 'center' }}>
+          <div className="lp-chip hide-m" style={{ right: 10, top: -18, display: 'flex', gap: 11, alignItems: 'center' }}>
             <span className="lp-chip-ic" style={{ background: 'var(--success)' }}><Check size={16} strokeWidth={2.5} /></span>
             <span>Order #10482 · Paid via UPI<div className="caption" style={{ fontWeight: 600 }}>Priya · Kochi · {inr(1597)}</div></span>
           </div>
-          <div className="lp-chip hide-m" style={{ left: -8, bottom: -20, animationDelay: '.3s', display: 'flex', gap: 11, alignItems: 'center' }}>
+          <div className="lp-chip hide-m" style={{ left: 10, bottom: -18, animationDelay: '.3s', display: 'flex', gap: 11, alignItems: 'center' }}>
             <span className="lp-chip-ic" style={{ background: 'var(--accent)' }}><FileText size={16} /></span>
             <span>GST pack ready<div className="caption" style={{ fontWeight: 600 }}>214 invoices · January</div></span>
           </div>
@@ -192,12 +194,18 @@ export default function Landing({ openDemo, toast, onLogin, dark, onToggleTheme 
             </div>
             <h3>Analytics that explain dips</h3>
             <p>Annotated charts that tell you why Tuesday dipped — stockout, festival, or ad fatigue. Every number carries its definition and comparison period.</p>
-            <span className="lp-mini" style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 56 }} aria-hidden>
-              {[18, 26, 22, 13, 30, 38, 34, 44, 40, 48].map((h, i) => (
-                <span key={i} style={{ flex: 1, height: h, borderRadius: 4, background: i === 3 ? 'var(--lp-amber)' : 'linear-gradient(180deg,var(--chart-bar-a),var(--lp-brand))' }} />
+            <span className="lp-mini" style={{ display: 'block' }}>
+              {[
+                ['Tue 9 · −38%', 'vs prev Tue · 2 SKUs hit zero', 'Stockout', 'var(--warn-bg)', 'var(--warn)'],
+                ['Diwali week · +64%', 'vs prev week · festival demand', 'Festival', 'var(--success-bg)', 'var(--success)'],
+                ['Wed · ROAS 4.2× → 2.8×', 'vs last Wed · creative since Nov', 'Ad fatigue', 'var(--violet-bg)', 'var(--violet)'],
+              ].map(([m, d, s, bg, fg]) => (
+                <span key={s} className="between small" style={{ padding: '7px 0', borderBottom: '1px solid rgb(255 255 255/.14)' }}>
+                  <span><b className="num" style={{ color: '#fff' }}>{m}</b> <span style={{ color: 'var(--lp-navy-mut)' }}>· {d}</span></span>
+                  <span className="pill" style={{ background: bg, color: fg }}>{s}</span>
+                </span>
               ))}
             </span>
-            <span className="caption" style={{ color: 'var(--lp-navy-mut)', display: 'block', marginTop: 8 }}>Amber dip = stockout day (demo data)</span>
           </button>
           <button className="lp-card tint-rose" onClick={openDemo}>
             <div style={{ marginBottom: 12 }}><IsoStarCluster size={50} /></div>

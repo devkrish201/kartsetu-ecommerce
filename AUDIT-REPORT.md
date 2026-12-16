@@ -601,3 +601,15 @@ Fix:
 - Note: stale Vite dev CSS (pre-round-21 server) initially served the old CTA; restarted dev server, computed styles re-verified (`grid 554px/410px`, flow `rgba(255,255,255,.06)`).
 
 Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0) · shots `../qa/qa32-cta-after2-1440.png`, `qa32-cta-final-390.png`, `qa32-landing-dark-1440.png`, `qa32-landing-dark-pricing-1440.png` (viewed); theme click toggles dataset dark->light, flow row opens app, consoleErrors []. Committed + pushed with this note.
+
+## Addendum round 33 — split hero (left copy / right dashboard) + dips chart removed (2026-12-16)
+
+User directive: inside the "Analytics that explain dips" card remove the chart and use something matching exactly what the copy says; rebuild the main hero left-content / right-dashboard using Dribbble/ThemeForest best pattern.
+
+Before-shots (`../qa/qa33-*-before-*.png`, Python Playwright): centered hero with dashboard below; dips card showed a gradient bar strip + "Amber dip = stockout day" caption — generic chart contradicting/shortchanging the copy.
+
+Fix:
+- **Hero split** (`src/Landing.tsx` + `.lp-hero` grid in `src/index.css`): copy column (h1 left-aligned, sub, CTAs, trust) left; tilted DashboardMock right with floating chips tucked inside the column; logos span full width below. Stacks to one column ≤1100px (dashboard full-width, not squished). All handlers/text unchanged. This also retires the documented centered-hero deviation.
+- **Dips card inner replaced:** bar chart deleted; now three annotation rows matching the copy word-for-word — "Tue 9 · −38% · vs prev Tue · 2 SKUs hit zero" [Stockout pill], "Diwali week · +64% · vs prev week · festival demand" [Festival], "Wed · ROAS 4.2× → 2.8× · vs last Wed · creative since Nov" [Ad fatigue]. Every number carries definition + comparison period, as the card promises. Card remains a real button into the demo.
+
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing, overflow 0) · shots `../qa/qa33-hero-after-1440.png`, `qa33-hero-after-390.png`, `qa33-dips-after-1440.png` (viewed). Committed + pushed with this note.
