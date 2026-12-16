@@ -525,6 +525,18 @@ Round 27 misread the user's complaint: they never asked to change the global the
 
 Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]`, overflow 0) · shots `../qa/qa10-dashboard-1440.png` (Midnight theme restored, ring clean), `qa23-art-row-1440.png` (flat tile, duo legible). Committed + pushed with this note.
 
+## Addendum round 29 — landing recreated from ThemeForest/Dribbble research (2026-12-16)
+
+User directive: research ThemeForest + Dribbble ecommerce landings, take fresh screenshots with references, add more color inside the landing, recreate it as a best-in-class human-feeling ecommerce landing. Skills: impeccable + ui-ux-pro-max (loaded) + webapp-testing (Python Playwright for captures).
+
+Research findings: ThemeForest 2026 best-sellers are complete storefront+dashboard suites; Dribbble 2026 ecommerce direction is dark premium heroes (NOXE/Velora dark mode), single carried accent color, oversized type, product-first framing. Local references viewed (`references/shopify.png` — full-bleed lifestyle hero + dark section).
+
+Fresh before-shots (`../qa/qa24-landing-before-*.png`, Python Playwright on the dev server) confirmed the pale washed hero. Recreation (CSS-led, in `src/index.css` lp system + one inline color fix in Landing.tsx):
+- **Dark navy hero** (`--lp-navy-grad` + dot-grid pattern + amber corner glow): white headline with amber "one place.", light-muted sub/trust/logos, white text-link secondary — Stripe/Linear dark-hero pattern; white mock frame + floating chips pop on navy.
+- **Color inside:** step numbers now emerald → amber → terracotta (computed styles verified rgb(14,124,102) / rgb(245,165,36) / rgb(154,52,18)); pricing "Most popular" card is now filled navy gradient with amber badge and white type (was bordered white); accent marigold carried through stars/CTA band/stats (already navy).
+
+Verification: build 0 errors · lint 0 problems · detector `[]` · `verify --strict` PASSED (axe `[]` incl. landing on navy, overflow 0) · shots `../qa/qa24-landing-after-1440.png`, `qa24-landing-after-mid-1440.png`, `qa24-pricing-after-1440.png`, `qa24-landing-after-390.png` (viewed). Committed + pushed with this note.
+
 ## Addendum round 24 — ring overlap fixed; rounds 1–24 committed + pushed (2026-12-16)
 
 - **Ring overlap (user crop):** the goal ring's center sub-label sat over the arc/pace-marker at 132px. Fixed by enlarging the ring to 142px and removing the in-ring sub-label — the same information already lives in the caption under the ring ("₹18.42L of ₹25L · 10 days left"), so nothing was lost. Re-shot: `../qa/qa10-dashboard-1440.png`.

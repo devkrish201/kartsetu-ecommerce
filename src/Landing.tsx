@@ -86,7 +86,7 @@ export default function Landing({ openDemo, toast, onLogin }: { openDemo: () => 
         <div className="lp-trust">
           <span className="lp-avatars" aria-hidden>{AV.map(([i, c]) => <span key={i} style={{ background: c }}>{i}</span>)}</span>
           <span style={{ color: 'var(--lp-amber)', display: 'flex' }} role="img" aria-label="4.8 out of 5 stars">{[0, 1, 2, 3, 4].map(i => <Star key={i} size={14} fill="currentColor" strokeWidth={0} />)}</span>
-          <span><b style={{ color: 'var(--lp-ink)' }}>4.8/5</b> from 2,400+ brands · No card required · Sample data</span>
+          <span><b style={{ color: '#fff' }}>4.8/5</b> from 2,400+ brands · No card required · Sample data</span>
         </div>
         <div className="lp-mockwrap">
           <div className="lp-chip hide-m" style={{ right: -8, top: -20, display: 'flex', gap: 11, alignItems: 'center' }}>
